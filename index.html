@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vieng • Chef Traiteur Asiatique | Sion (Valais)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        lacquer: {
+                            deep: '#1A0608',
+                            DEFAULT: '#2A0A0E',
+                            light: '#3B1117',
+                            card: '#24080C',
+                            border: '#5A2128',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3CE68',
+                            dark: '#9E7C1F',
+                        },
+                        vermilion: {
+                            DEFAULT: '#C82A2A',
+                            bright: '#E03A2E',
+                        },
+                        jade: {
+                            DEFAULT: '#1E5E4F',
+                            light: '#2A7F6B',
+                        },
+                        ivory: {
+                            DEFAULT: '#FAF3E0',
+                            muted: '#D9CBB5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1A0608;
+            color: #FAF3E0;
+            /* Motif japonais Seigaiha (vagues) subtil en arrière-plan */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40'/%3E%3Cpath d='M10 40 A30 30 0 0 1 70 40'/%3E%3Cpath d='M20 40 A20 20 0 0 1 60 40'/%3E%3Cpath d='M30 40 A10 10 0 0 1 50 40'/%3E%3Cpath d='M-40 20 A40 40 0 0 1 40 20'/%3E%3Cpath d='M-30 20 A30 30 0 0 1 30 20'/%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20'/%3E%3Cpath d='M-10 20 A10 10 0 0 1 10 20'/%3E%3Cpath d='M40 20 A40 40 0 0 1 120 20'/%3E%3Cpath d='M50 20 A30 30 0 0 1 110 20'/%3E%3Cpath d='M60 20 A20 20 0 0 1 100 20'/%3E%3Cpath d='M70 20 A10 10 0 0 1 90 20'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar impériale */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A0608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5A2128;
+            border-radius: 4px;
+            border: 1px solid #D4AF37;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Coins ornementaux dorés pour les cartes et encadrés */
+        .ornate-corners {
+            position: relative;
+        }
+        .ornate-corners::before,
+        .ornate-corners::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-color: #D4AF37;
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0.75;
+            transition: all 0.3s ease;
+        }
+        .ornate-corners::before {
+            top: 6px;
+            left: 6px;
+            border-top: 2px solid #D4AF37;
+            border-left: 2px solid #D4AF37;
+        }
+        .ornate-corners::after {
+            bottom: 6px;
+            right: 6px;
+            border-bottom: 2px solid #D4AF37;
+            border-right: 2px solid #D4AF37;
+        }
+        .ornate-corners:hover::before,
+        .ornate-corners:hover::after {
+            opacity: 1;
+            width: 20px;
+            height: 20px;
+            border-color: #F3CE68;
+        }
+
+        /* Animations subtiles */
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        .toast-enter {
+            animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .lantern-sway {
+            transform-origin: top center;
+            animation: sway 5s ease-in-out infinite;
+        }
+        .lantern-sway-delayed {
+            transform-origin: top center;
+            animation: sway 6s ease-in-out infinite reverse;
+        }
+
+        /* Transition panier */
+        #cart-drawer {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dish-card:hover .dish-img {
+            transform: scale(1.07);
+        }
+
+        /* Liseré or impérial */
+        .gold-divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- ==================== HEADER FIXE ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-lacquer-deep/92 backdrop-blur-md border-b border-gold/30 shadow-lg shadow-black/40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+            <!-- Logo Sceau Asiatique (Hanko / Chop) -->
+            <a href="#accueil" class="flex items-center gap-3 group shrink-0">
+                <div class="relative w-11 h-11 rounded-full bg-vermilion border-2 border-gold shadow-md shadow-black/50 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div class="absolute inset-0.5 rounded-full border border-gold/50"></div>
+                    <span class="font-display text-lg font-extrabold text-ivory tracking-tighter">V</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-lg sm:text-2xl font-bold tracking-wider text-gold-light leading-none">
+                        Vieng
+                    </span>
+                    <span data-i18n="brandSubtitle" class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-ivory-muted mt-1">
+                        Chef Traiteur Asiatique
+                    </span>
+                </div>
+            </a>
+
+            <!-- Navigation Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ivory-muted">
+                <a href="#accueil" data-i18n="navHome" class="hover:text-gold-light transition-colors">Accueil</a>
+                <a href="#menu" data-i18n="navMenu" class="hover:text-gold-light transition-colors">La Carte</a>
+                <a href="#evenements" data-i18n="navEvents" class="hover:text-gold-light transition-colors">Événements</a>
+                <a href="#contact" data-i18n="navContact" class="hover:text-gold-light transition-colors">Contact</a>
+            </nav>
+
+            <!-- Contrôles droite : Langues + Panier -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Sélecteur de langue -->
+                <div class="flex items-center bg-lacquer border border-gold/40 rounded-full p-0.5 sm:p-1 shadow-inner" role="group" aria-label="Language switcher">
+                    <button onclick="setLanguage('fr')" data-lang-btn="fr" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 bg-gold text-lacquer-deep">FR</button>
+                    <button onclick="setLanguage('de')" data-lang-btn="de" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 text-ivory-muted hover:text-gold-light">DE</button>
+                    <button onclick="setLanguage('it')" data-lang-btn="it" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 text-ivory-muted hover:text-gold-light">IT</button>
+                    <button onclick="setLanguage('pt')" data-lang-btn="pt" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 text-ivory-muted hover:text-gold-light">PT</button>
+                </div>
+
+                <!-- Bouton Panier -->
+                <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-jade hover:bg-jade-light border border-gold/60 hover:border-gold-light px-3 sm:px-4 py-2 rounded-full transition-all duration-200 group shadow-lg shadow-black/40">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 text-gold-light group-hover:scale-110 transition-transform"></i>
+                    <span data-i18n="cartBtn" class="hidden sm:inline text-sm font-semibold text-ivory">Panier</span>
+                    <span id="header-cart-total" class="text-xs sm:text-sm font-bold text-gold-light border-l border-gold/30 pl-2">0.00 CHF</span>
+                    <span id="header-cart-count" class="absolute -top-1.5 -right-1.5 bg-vermilion-bright border border-gold text-ivory text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center shadow-md hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION HERO ==================== -->
+    <section id="accueil" class="relative min-h-[94vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Image de fond avec voile bordeaux laqué -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1920&q=85" 
+                 alt="Cuisine gastronomique asiatique par le Chef Vieng" 
+                 class="w-full h-full object-cover object-center opacity-30 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-lacquer-deep/90 via-lacquer/75 to-lacquer-deep"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.12)_0%,transparent_65%)]"></div>
+        </div>
+
+        <!-- Lanternes asiatiques décoratives SVG -->
+        <div class="hidden md:block absolute top-16 left-8 lg:left-16 z-10 lantern-sway opacity-90 pointer-events-none">
+            <svg width="70" height="150" viewBox="0 0 70 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="35" y1="0" x2="35" y2="28" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="22" y="26" width="26" height="6" rx="2" fill="#D4AF37"/>
+                <ellipse cx="35" cy="68" rx="26" ry="36" fill="url(#lanternGrad)" stroke="#F3CE68" stroke-width="1.5"/>
+                <path d="M22 34 C14 55, 14 81, 22 102" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <path d="M48 34 C56 55, 56 81, 48 102" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <line x1="35" y1="32" x2="35" y2="104" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <rect x="24" y="102" width="22" height="6" rx="2" fill="#D4AF37"/>
+                <line x1="35" y1="108" x2="35" y2="138" stroke="#F3CE68" stroke-width="2"/>
+                <circle cx="35" cy="116" r="3" fill="#D4AF37"/>
+                <defs>
+                    <radialGradient id="lanternGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(35 68) rotate(90) scale(36 26)">
+                        <stop stop-color="#F3CE68" stop-opacity="0.95"/>
+                        <stop offset="0.55" stop-color="#E03A2E"/>
+                        <stop offset="1" stop-color="#7A1111"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="hidden md:block absolute top-16 right-8 lg:right-16 z-10 lantern-sway-delayed opacity-90 pointer-events-none">
+            <svg width="70" height="150" viewBox="0 0 70 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="35" y1="0" x2="35" y2="28" stroke="#D4AF37" stroke-width="2"/>
+                <rect x="22" y="26" width="26" height="6" rx="2" fill="#D4AF37"/>
+                <ellipse cx="35" cy="68" rx="26" ry="36" fill="url(#lanternGrad2)" stroke="#F3CE68" stroke-width="1.5"/>
+                <path d="M22 34 C14 55, 14 81, 22 102" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <path d="M48 34 C56 55, 56 81, 48 102" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <line x1="35" y1="32" x2="35" y2="104" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1"/>
+                <rect x="24" y="102" width="22" height="6" rx="2" fill="#D4AF37"/>
+                <line x1="35" y1="108" x2="35" y2="138" stroke="#F3CE68" stroke-width="2"/>
+                <circle cx="35" cy="116" r="3" fill="#D4AF37"/>
+                <defs>
+                    <radialGradient id="lanternGrad2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(35 68) rotate(90) scale(36 26)">
+                        <stop stop-color="#F3CE68" stop-opacity="0.95"/>
+                        <stop offset="0.55" stop-color="#E03A2E"/>
+                        <stop offset="1" stop-color="#7A1111"/>
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-12">
+            <!-- Badge Localisation -->
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-lacquer/90 border border-gold/50 text-gold-light text-xs sm:text-sm font-medium mb-7 shadow-lg shadow-black/40 backdrop-blur-sm">
+                <i data-lucide="map-pin" class="w-4 h-4 text-vermilion-bright"></i>
+                <span data-i18n="heroBadge">Sion, Valais • Livraison gratuite dans la région de Sion (5 km)</span>
+            </div>
+
+            <!-- Titre principal -->
+            <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-ivory leading-tight mb-5 tracking-wide drop-shadow-lg">
+                <span data-i18n="heroTitle1">L'art de la cuisine asiatique</span><br>
+                <span data-i18n="heroTitle2" class="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark">
+                    sur mesure
+                </span>
+            </h1>
+
+            <!-- Séparateur ornemental doré -->
+            <div class="flex items-center justify-center gap-4 max-w-xs mx-auto mb-7">
+                <div class="flex-1 gold-divider-line"></div>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="text-gold shrink-0">
+                    <path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z" stroke="currentColor" stroke-width="1.5" fill="#C82A2A"/>
+                    <circle cx="12" cy="12" r="2" fill="#F3CE68"/>
+                </svg>
+                <div class="flex-1 gold-divider-line"></div>
+            </div>
+
+            <!-- Sous-titre -->
+            <p data-i18n="heroSubtitle" class="text-base sm:text-lg md:text-xl text-ivory-muted max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Le Chef Vieng prépare à la commande des plats asiatiques authentiques et raffinés pour vos fêtes familiales, anniversaires et repas d'entreprise.
+            </p>
+
+            <!-- Boutons CTA -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-lacquer-deep font-bold text-sm sm:text-base transition-all duration-200 shadow-lg shadow-gold/25 hover:brightness-110 flex items-center justify-center gap-2">
+                    <span data-i18n="heroCtaMenu">Découvrir la carte (20 plats)</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#evenements" class="w-full sm:w-auto px-8 py-4 rounded-full bg-lacquer/90 hover:bg-lacquer-light border border-gold/50 hover:border-gold-light text-ivory font-semibold text-sm sm:text-base transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-black/30">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-gold-light"></i>
+                    <span data-i18n="heroCtaEvents">Événements & Buffets</span>
+                </a>
+            </div>
+
+            <!-- Points forts -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mt-16 pt-8 border-t border-gold/25 text-left sm:text-center max-w-3xl mx-auto">
+                <div class="flex sm:flex-col items-center gap-3 sm:gap-2">
+                    <div class="w-11 h-11 rounded-full bg-lacquer border border-gold/40 flex items-center justify-center text-gold-light shrink-0 shadow-md">
+                        <i data-lucide="chef-hat" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 data-i18n="feat1Title" class="text-sm font-semibold text-ivory">Fait maison sur commande</h3>
+                        <p data-i18n="feat1Desc" class="text-xs text-ivory-muted">Ingrédients frais & recettes authentiques</p>
+                    </div>
+                </div>
+                <div class="flex sm:flex-col items-center gap-3 sm:gap-2">
+                    <div class="w-11 h-11 rounded-full bg-lacquer border border-gold/40 flex items-center justify-center text-gold-light shrink-0 shadow-md">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 data-i18n="feat2Title" class="text-sm font-semibold text-ivory">Livraison gratuite (5 km)</h3>
+                        <p data-i18n="feat2Desc" class="text-xs text-ivory-muted">Dans toute la région de Sion</p>
+                    </div>
+                </div>
+                <div class="flex sm:flex-col items-center gap-3 sm:gap-2">
+                    <div class="w-11 h-11 rounded-full bg-lacquer border border-gold/40 flex items-center justify-center text-gold-light shrink-0 shadow-md">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 data-i18n="feat3Title" class="text-sm font-semibold text-ivory">Commande facile WhatsApp</h3>
+                        <p data-i18n="feat3Desc" class="text-xs text-ivory-muted">Confirmation rapide par le Chef</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION MENU INTERACTIF ==================== -->
+    <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- En-tête de section -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span data-i18n="menuEyebrow" class="text-gold text-xs uppercase tracking-[0.28em] font-semibold">Savoir-Faire & Saveurs</span>
+            <h2 data-i18n="menuTitle" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-3 mb-4">La Carte du Chef</h2>
+            <!-- Ornement doré -->
+            <div class="flex items-center justify-center gap-3 max-w-[200px] mx-auto mb-5">
+                <div class="flex-1 gold-divider-line"></div>
+                <div class="w-2.5 h-2.5 rotate-45 bg-vermilion border border-gold"></div>
+                <div class="flex-1 gold-divider-line"></div>
+            </div>
+            <p data-i18n="menuSubtitle" class="text-ivory-muted text-sm sm:text-base">
+                Sélectionnez vos plats préférés, ajustez les quantités dans votre panier et envoyez votre commande directement sur WhatsApp. Prix indicatifs en CHF.
+            </p>
+        </div>
+
+        <!-- Filtres par catégorie -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="category-filters">
+            <!-- Généré dynamiquement par JS pour suivre la langue -->
+        </div>
+
+        <!-- Grille des 20 plats -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Injecté dynamiquement par JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== SECTION ÉVÉNEMENTS & ENTREPRISES ==================== -->
+    <section id="evenements" class="py-20 bg-lacquer/80 border-y border-gold/25 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Colonne Texte -->
+                <div>
+                    <span data-i18n="eventsEyebrow" class="text-gold text-xs uppercase tracking-[0.28em] font-semibold">Service Traiteur Sur Mesure</span>
+                    <h2 data-i18n="eventsTitle" class="font-display text-3xl sm:text-4xl font-bold text-ivory mt-3 mb-6">
+                        Fêtes familiales & Repas d'entreprise
+                    </h2>
+                    <p data-i18n="eventsDesc" class="text-ivory-muted text-sm sm:text-base leading-relaxed mb-8">
+                        Vous organisez un anniversaire, un baptême, un dîner entre amis ou un séminaire professionnel dans le Valais ? Le Chef Vieng adapte ses quantités, son niveau d'épices et ses présentations pour offrir à vos convives un véritable voyage culinaire en Asie.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-lacquer-deep/80 border border-gold/25 ornate-corners">
+                            <div class="w-10 h-10 rounded-lg bg-jade/40 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 data-i18n="ev1Title" class="text-ivory font-semibold text-sm sm:text-base">Buffets & Assortiments Conviviaux</h3>
+                                <p data-i18n="ev1Desc" class="text-xs sm:text-sm text-ivory-muted mt-1">Grands plateaux de nems, dim sum, sushis et plats en sauce prêts à partager.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-lacquer-deep/80 border border-gold/25 ornate-corners">
+                            <div class="w-10 h-10 rounded-lg bg-jade/40 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+                                <i data-lucide="utensils" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 data-i18n="ev2Title" class="text-ivory font-semibold text-sm sm:text-base">Menus Personnalisés</h3>
+                                <p data-i18n="ev2Desc" class="text-xs sm:text-sm text-ivory-muted mt-1">Adaptation végétarienne, sans gluten ou douceur des épices selon vos préférences.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-xl bg-lacquer-deep/80 border border-gold/25 ornate-corners">
+                            <div class="w-10 h-10 rounded-lg bg-jade/40 border border-gold/40 text-gold-light flex items-center justify-center shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 data-i18n="ev3Title" class="text-ivory font-semibold text-sm sm:text-base">Livraison Ponctuelle & Gratuite</h3>
+                                <p data-i18n="ev3Desc" class="text-xs sm:text-sm text-ivory-muted mt-1">Livraison offerte dans un rayon de 5 km autour de Sion (au-delà sur devis).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openDirectWhatsAppEvent()" class="inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-[#25D366]/20 border border-gold/30 text-sm sm:text-base">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span data-i18n="evCta">Demander un devis sur WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Colonne Image -->
+                <div class="relative ornate-corners p-2 rounded-2xl border border-gold/30 bg-lacquer-deep/50">
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-gold/15 via-transparent to-vermilion/20 rounded-3xl blur-xl -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1000&q=80" 
+                         alt="Buffet asiatique sur mesure" 
+                         class="w-full h-[380px] sm:h-[460px] object-cover rounded-xl shadow-2xl">
+                    <!-- Badge flottant -->
+                    <div class="absolute bottom-6 left-6 right-6 sm:right-auto bg-lacquer-deep/92 backdrop-blur-md border border-gold/60 rounded-xl p-4 flex items-center gap-3.5 shadow-xl">
+                        <div class="w-12 h-12 rounded-full bg-vermilion border border-gold text-ivory flex items-center justify-center font-display font-bold text-base shrink-0">
+                            100%
+                        </div>
+                        <div>
+                            <p data-i18n="evBadgeTitle" class="text-ivory font-semibold text-sm">Préparé le jour même</p>
+                            <p data-i18n="evBadgeSub" class="text-xs text-gold-light">Fraîcheur & saveurs garanties</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER / CONTACT ==================== -->
+    <footer id="contact" class="bg-lacquer-deep pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-gold/25">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gold/20">
+                <!-- Marque -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-vermilion border border-gold flex items-center justify-center text-ivory font-display text-lg font-bold">
+                            V
+                        </div>
+                        <span class="font-display text-xl font-bold text-gold-light">Vieng • Traiteur</span>
+                    </div>
+                    <p data-i18n="footerDesc" class="text-sm text-ivory-muted leading-relaxed max-w-xs">
+                        Cuisine asiatique authentique préparée sur commande pour vos événements privés et professionnels dans la région de Sion.
+                    </p>
+                </div>
+
+                <!-- Zone & Livraison -->
+                <div>
+                    <h4 data-i18n="footerZoneTitle" class="text-gold-light font-semibold text-sm uppercase tracking-wider mb-4">Zone de livraison</h4>
+                    <ul class="space-y-2.5 text-sm text-ivory-muted">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-vermilion-bright"></i>
+                            <span data-i18n="footerLoc">Sion et environs (Valais, Suisse)</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-gold-light font-medium">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                            <span data-i18n="footerFreeDel">Livraison gratuite dans la région de Sion (5 km)</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+                            <a href="tel:+41783283029" class="hover:text-gold-light transition-colors">+41 78 328 30 29</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Direct -->
+                <div>
+                    <h4 data-i18n="footerContactTitle" class="text-gold-light font-semibold text-sm uppercase tracking-wider mb-4">Commander / Contacter</h4>
+                    <p data-i18n="footerContactDesc" class="text-sm text-ivory-muted mb-4">
+                        Pour toute question, allergie ou demande spéciale, contactez directement le Chef Vieng sur WhatsApp.
+                    </p>
+                    <button onclick="openDirectWhatsAppEvent()" class="inline-flex items-center gap-2 bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/50 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span data-i18n="footerWaBtn">Écrire sur WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-muted/70">
+                <p data-i18n="footerCopy">© 2026 Vieng - Chef Traiteur Asiatique. Tous droits réservés.</p>
+                <p data-i18n="footerNote">Prix indicatifs en CHF • Sion, Valais</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PANIER LATÉRAL (DRAWER) ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-lacquer border-l border-gold/40 z-50 transform translate-x-full flex flex-col shadow-2xl">
+        <!-- Header Panier -->
+        <div class="p-5 border-b border-gold/30 flex items-center justify-between bg-lacquer-deep">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-light"></i>
+                <h3 data-i18n="cartTitle" class="font-display text-xl font-bold text-ivory">Votre Commande</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full text-ivory-muted hover:text-gold-light hover:bg-lacquer-light transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Contenu scrollable -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- État vide -->
+            <div id="cart-empty" class="text-center py-12">
+                <div class="w-16 h-16 rounded-full bg-lacquer-deep border border-gold/30 flex items-center justify-center mx-auto mb-4 text-gold/70">
+                    <i data-lucide="utensils-crossed" class="w-7 h-7"></i>
+                </div>
+                <p data-i18n="cartEmptyTitle" class="text-ivory font-medium mb-1">Votre panier est vide</p>
+                <p data-i18n="cartEmptyDesc" class="text-xs text-ivory-muted mb-6">Ajoutez des plats délicieux depuis la carte du Chef Vieng.</p>
+                <button onclick="toggleCart(false)" data-i18n="cartBrowse" class="text-xs text-gold-light border border-gold/50 hover:bg-gold hover:text-lacquer-deep px-5 py-2.5 rounded-full font-semibold transition-colors">
+                    Parcourir le menu
+                </button>
+            </div>
+
+            <!-- Liste des articles -->
+            <div id="cart-items-list" class="space-y-3 hidden"></div>
+
+            <!-- Formulaire client -->
+            <div id="cart-checkout-form" class="hidden pt-4 border-t border-gold/25 space-y-4">
+                <h4 class="text-sm font-semibold text-gold-light uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span data-i18n="formTitle">Vos informations</span>
+                </h4>
+
+                <div>
+                    <label data-i18n="labelName" class="block text-xs text-ivory-muted mb-1">Nom complet *</label>
+                    <input type="text" id="cust-name" data-i18n-placeholder="phName" placeholder="Ex: Marc Dupont" class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3.5 py-2.5 text-sm text-ivory placeholder-ivory-muted/40 outline-none transition-colors">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label data-i18n="labelEvent" class="block text-xs text-ivory-muted mb-1">Type d'événement</label>
+                        <select id="cust-event" class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3 py-2.5 text-sm text-ivory outline-none transition-colors">
+                            <!-- Options traduites dynamiquement -->
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="labelGuests" class="block text-xs text-ivory-muted mb-1">Nombre de convives</label>
+                        <input type="number" id="cust-guests" min="1" placeholder="Ex: 12" class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3.5 py-2.5 text-sm text-ivory placeholder-ivory-muted/40 outline-none transition-colors">
+                    </div>
+                </div>
+
+                <div>
+                    <label data-i18n="labelDate" class="block text-xs text-ivory-muted mb-1">Date & heure souhaitées *</label>
+                    <input type="text" id="cust-datetime" data-i18n-placeholder="phDate" placeholder="Ex: Samedi 24 janv. à 19h00" class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3.5 py-2.5 text-sm text-ivory placeholder-ivory-muted/40 outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label data-i18n="labelAddress" class="block text-xs text-ivory-muted mb-1">Adresse de livraison / Localité *</label>
+                    <input type="text" id="cust-address" data-i18n-placeholder="phAddress" placeholder="Ex: Rue du Rhône 10, 1950 Sion" class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3.5 py-2.5 text-sm text-ivory placeholder-ivory-muted/40 outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label data-i18n="labelNotes" class="block text-xs text-ivory-muted mb-1">Commentaires / Allergies</label>
+                    <textarea id="cust-notes" rows="2" data-i18n-placeholder="phNotes" placeholder="Ex: Sans arachides, peu épicé..." class="w-full bg-lacquer-deep border border-lacquer-border focus:border-gold rounded-lg px-3.5 py-2 text-sm text-ivory placeholder-ivory-muted/40 outline-none transition-colors resize-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Panier -->
+        <div id="cart-footer" class="p-5 bg-lacquer-deep border-t border-gold/30 hidden space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-ivory-muted">
+                    <span data-i18n="subtotalLabel">Sous-total</span>
+                    <span id="cart-subtotal">0.00 CHF</span>
+                </div>
+                <div class="flex justify-between text-emerald-400 text-xs sm:text-sm">
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        <span data-i18n="deliveryLabel">Livraison (Sion, rayon 5 km)</span>
+                    </span>
+                    <span data-i18n="freeLabel" class="font-semibold">Gratuite</span>
+                </div>
+                <div class="flex justify-between text-ivory font-bold text-lg pt-2 border-t border-gold/25">
+                    <span data-i18n="totalLabel">Total estimé</span>
+                    <span id="cart-total" class="text-gold-light">0.00 CHF</span>
+                </div>
+            </div>
+
+            <button onclick="sendOrderViaWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2.5 transition-all duration-200 shadow-lg shadow-[#25D366]/20 border border-gold/30 active:scale-[0.98]">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span data-i18n="waCheckoutBtn">Envoyer la commande via WhatsApp</span>
+            </button>
+            <p data-i18n="waHint" class="text-[11px] text-center text-ivory-muted/70">
+                Votre message s'ouvrira automatiquement dans WhatsApp (+41 78 328 30 29).
+            </p>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+    <script>
+        /**
+         * Numéro WhatsApp du Chef Vieng : +41 78 328 30 29
+         */
+        const WHATSAPP_NUMBER = '41783283029';
+        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80';
+
+        /**
+         * Dictionnaire de traductions complet : FR, DE, IT, PT
+         */
+        const I18N = {
+            fr: {
+                brandSubtitle: "Chef Traiteur Asiatique",
+                navHome: "Accueil",
+                navMenu: "La Carte",
+                navEvents: "Événements",
+                navContact: "Contact",
+                cartBtn: "Panier",
+                heroBadge: "Sion, Valais • Livraison gratuite dans la région de Sion (5 km)",
+                heroTitle1: "L'art de la cuisine asiatique",
+                heroTitle2: "sur mesure",
+                heroSubtitle: "Le Chef Vieng prépare à la commande des plats asiatiques authentiques et raffinés pour vos fêtes familiales, anniversaires et repas d'entreprise.",
+                heroCtaMenu: "Découvrir la carte (20 plats)",
+                heroCtaEvents: "Événements & Buffets",
+                feat1Title: "Fait maison sur commande",
+                feat1Desc: "Ingrédients frais & recettes authentiques",
+                feat2Title: "Livraison gratuite (5 km)",
+                feat2Desc: "Dans toute la région de Sion",
+                feat3Title: "Commande facile WhatsApp",
+                feat3Desc: "Confirmation rapide par le Chef",
+                menuEyebrow: "Savoir-Faire & Saveurs",
+                menuTitle: "La Carte du Chef",
+                menuSubtitle: "Sélectionnez vos plats préférés, ajustez les quantités dans votre panier et envoyez votre commande directement sur WhatsApp. Prix indicatifs en CHF.",
+                addBtn: "Ajouter",
+                addedToast: "Ajouté :",
+                cats: {
+                    all: "Tous",
+                    entrees: "Entrées",
+                    plats: "Plats Chauds",
+                    sushis: "Sushis & Nouilles",
+                    specialites: "Spécialités du Chef"
+                },
+                badges: {
+                    "Épicé": "Épicé",
+                    "Végétarien": "Végétarien",
+                    "Signature": "Signature",
+                    "Frais": "Frais"
+                },
+                eventsEyebrow: "Service Traiteur Sur Mesure",
+                eventsTitle: "Fêtes familiales & Repas d'entreprise",
+                eventsDesc: "Vous organisez un anniversaire, un baptême, un dîner entre amis ou un séminaire professionnel dans le Valais ? Le Chef Vieng adapte ses quantités, son niveau d'épices et ses présentations pour offrir à vos convives un véritable voyage culinaire en Asie.",
+                ev1Title: "Buffets & Assortiments Conviviaux",
+                ev1Desc: "Grands plateaux de nems, dim sum, sushis et plats en sauce prêts à partager.",
+                ev2Title: "Menus Personnalisés",
+                ev2Desc: "Adaptation végétarienne, sans gluten ou douceur des épices selon vos préférences.",
+                ev3Title: "Livraison Ponctuelle & Gratuite",
+                ev3Desc: "Livraison offerte dans un rayon de 5 km autour de Sion (au-delà sur devis).",
+                evCta: "Demander un devis sur WhatsApp",
+                evBadgeTitle: "Préparé le jour même",
+                evBadgeSub: "Fraîcheur & saveurs garanties",
+                footerDesc: "Cuisine asiatique authentique préparée sur commande pour vos événements privés et professionnels dans la région de Sion.",
+                footerZoneTitle: "Zone de livraison",
+                footerLoc: "Sion et environs (Valais, Suisse)",
+                footerFreeDel: "Livraison gratuite dans la région de Sion (5 km)",
+                footerContactTitle: "Commander / Contacter",
+                footerContactDesc: "Pour toute question, allergie ou demande spéciale, contactez directement le Chef Vieng sur WhatsApp.",
+                footerWaBtn: "Écrire sur WhatsApp",
+                footerCopy: "© 2026 Vieng - Chef Traiteur Asiatique. Tous droits réservés.",
+                footerNote: "Prix indicatifs en CHF • Sion, Valais",
+                cartTitle: "Votre Commande",
+                cartEmptyTitle: "Votre panier est vide",
+                cartEmptyDesc: "Ajoutez des plats délicieux depuis la carte du Chef Vieng.",
+                cartBrowse: "Parcourir le menu",
+                formTitle: "Vos informations",
+                labelName: "Nom complet *",
+                phName: "Ex: Marc Dupont",
+                labelEvent: "Type d'événement",
+                eventOptions: ["Fête familiale", "Repas d'entreprise", "Commande privée"],
+                labelGuests: "Nombre de convives",
+                labelDate: "Date & heure souhaitées *",
+                phDate: "Ex: Samedi 24 janv. à 19h00",
+                labelAddress: "Adresse de livraison / Localité *",
+                phAddress: "Ex: Rue du Rhône 10, 1950 Sion",
+                labelNotes: "Commentaires / Allergies",
+                phNotes: "Ex: Sans arachides, peu épicé...",
+                subtotalLabel: "Sous-total",
+                deliveryLabel: "Livraison (Sion, rayon 5 km)",
+                freeLabel: "Gratuite",
+                totalLabel: "Total estimé",
+                waCheckoutBtn: "Envoyer la commande via WhatsApp",
+                waHint: "Votre message sera envoyé en français via WhatsApp (+41 78 328 30 29).",
+                errEmptyCart: "Votre panier est vide !",
+                errFields: "Veuillez remplir le nom, la date et l'adresse.",
+                waHeader: "NOUVELLE COMMANDE - VIENG TRAITEUR ASIATIQUE",
+                waItems: "DÉTAIL DES PLATS :",
+                waDelivery: "Livraison : Gratuite (Sion, rayon 5 km)",
+                waTotal: "TOTAL ESTIMÉ :",
+                waClient: "INFORMATIONS CLIENT :",
+                waName: "Nom",
+                waEvent: "Événement",
+                waGuests: "Convives",
+                waDate: "Date & heure",
+                waAddress: "Adresse",
+                waNotes: "Commentaires",
+                waFooter: "Merci de me confirmer la disponibilité !",
+                waDirectQuote: "Bonjour Chef Vieng, je souhaiterais obtenir un devis pour un repas asiatique sur mesure dans la région de Sion."
+            },
+            de: {
+                brandSubtitle: "Asiatischer Catering-Koch",
+                navHome: "Startseite",
+                navMenu: "Speisekarte",
+                navEvents: "Events",
+                navContact: "Kontakt",
+                cartBtn: "Warenkorb",
+                heroBadge: "Sitten, Wallis • Kostenlose Lieferung in der Region Sitten (5 km)",
+                heroTitle1: "Die Kunst der asiatischen Küche",
+                heroTitle2: "nach Mass",
+                heroSubtitle: "Chef Vieng bereitet auf Bestellung authentische und raffinierte asiatische Gerichte für Ihre Familienfeiern, Geburtstage und Firmenessen zu.",
+                heroCtaMenu: "Speisekarte entdecken (20 Gerichte)",
+                heroCtaEvents: "Events & Buffets",
+                feat1Title: "Hausgemacht auf Bestellung",
+                feat1Desc: "Frische Zutaten & authentische Rezepte",
+                feat2Title: "Gratis Lieferung (5 km)",
+                feat2Desc: "In der gesamten Region Sitten",
+                feat3Title: "Einfach via WhatsApp bestellen",
+                feat3Desc: "Schnelle Bestätigung durch den Chef",
+                menuEyebrow: "Handwerk & Aromen",
+                menuTitle: "Die Karte des Chefs",
+                menuSubtitle: "Wählen Sie Ihre Lieblingsgerichte, passen Sie die Mengen im Warenkorb an und senden Sie Ihre Bestellung direkt über WhatsApp. Richtpreise in CHF.",
+                addBtn: "Hinzufügen",
+                addedToast: "Hinzugefügt:",
+                cats: {
+                    all: "Alle",
+                    entrees: "Vorspeisen",
+                    plats: "Warme Gerichte",
+                    sushis: "Sushi & Nudeln",
+                    specialites: "Spezialitäten des Chefs"
+                },
+                badges: {
+                    "Épicé": "Scharf",
+                    "Végétarien": "Vegetarisch",
+                    "Signature": "Signatur",
+                    "Frais": "Frisch"
+                },
+                eventsEyebrow: "Catering-Service nach Mass",
+                eventsTitle: "Familienfeiern & Firmenessen",
+                eventsDesc: "Sie planen einen Geburtstag, eine Taufe, ein Abendessen mit Freunden oder ein Geschäftsseminar im Wallis? Chef Vieng passt Mengen, Schärfegrad und Präsentation individuell an.",
+                ev1Title: "Buffets & Platten zum Teilen",
+                ev1Desc: "Grosse Platten mit Frühlingsrollen, Dim Sum, Sushi und warmen Gerichten.",
+                ev2Title: "Personalisierte Menüs",
+                ev2Desc: "Vegetarisch, glutenfrei oder milde Schärfe ganz nach Ihren Wünschen.",
+                ev3Title: "Pünktliche & kostenlose Lieferung",
+                ev3Desc: "Kostenlose Lieferung im Umkreis von 5 km um Sitten.",
+                evCta: "Offerte per WhatsApp anfragen",
+                evBadgeTitle: "Am selben Tag zubereitet",
+                evBadgeSub: "Frische & Geschmack garantiert",
+                footerDesc: "Authentische asiatische Küche auf Bestellung für private und geschäftliche Anlässe in der Region Sitten.",
+                footerZoneTitle: "Liefergebiet",
+                footerLoc: "Sitten und Umgebung (Wallis, Schweiz)",
+                footerFreeDel: "Kostenlose Lieferung in der Region Sitten (5 km)",
+                footerContactTitle: "Bestellen / Kontakt",
+                footerContactDesc: "Bei Fragen, Allergien oder Sonderwünschen kontaktieren Sie Chef Vieng direkt über WhatsApp.",
+                footerWaBtn: "Auf WhatsApp schreiben",
+                footerCopy: "© 2026 Vieng - Asiatischer Catering-Koch. Alle Rechte vorbehalten.",
+                footerNote: "Richtpreise in CHF • Sitten, Wallis",
+                cartTitle: "Ihre Bestellung",
+                cartEmptyTitle: "Ihr Warenkorb ist leer",
+                cartEmptyDesc: "Fügen Sie köstliche Gerichte aus der Karte von Chef Vieng hinzu.",
+                cartBrowse: "Menü ansehen",
+                formTitle: "Ihre Angaben",
+                labelName: "Vollständiger Name *",
+                phName: "z.B. Lukas Meier",
+                labelEvent: "Art des Anlasses",
+                eventOptions: ["Familienfeier", "Firmenessen", "Private Bestellung"],
+                labelGuests: "Anzahl Gäste",
+                labelDate: "Gewünschtes Datum & Uhrzeit *",
+                phDate: "z.B. Samstag 24. Jan. um 19:00",
+                labelAddress: "Lieferadresse / Ort *",
+                phAddress: "z.B. Bahnhofstrasse 10, 1950 Sitten",
+                labelNotes: "Kommentare / Allergien",
+                phNotes: "z.B. Ohne Erdnüsse, mild...",
+                subtotalLabel: "Zwischensumme",
+                deliveryLabel: "Lieferung (Sitten, Umkreis 5 km)",
+                freeLabel: "Kostenlos",
+                totalLabel: "Geschätztes Total",
+                waCheckoutBtn: "Bestellung via WhatsApp senden",
+                waHint: "Ihre Nachricht wird auf Französisch über WhatsApp gesendet (+41 78 328 30 29).",
+                errEmptyCart: "Ihr Warenkorb ist leer!",
+                errFields: "Bitte füllen Sie Name, Datum und Adresse aus.",
+                waHeader: "NEUE BESTELLUNG - VIENG ASIATISCHES CATERING",
+                waItems: "GERICHTE :",
+                waDelivery: "Lieferung: Kostenlos (Sitten, 5 km)",
+                waTotal: "GESCHÄTZTES TOTAL :",
+                waClient: "KUNDENDATEN :",
+                waName: "Name",
+                waEvent: "Anlass",
+                waGuests: "Gäste",
+                waDate: "Datum & Zeit",
+                waAddress: "Adresse",
+                waNotes: "Bemerkungen",
+                waFooter: "Bitte bestätigen Sie die Verfügbarkeit!",
+                waDirectQuote: "Guten Tag Chef Vieng, ich möchte gerne eine Offerte für ein asiatisches Catering in der Region Sitten anfragen."
+            },
+            it: {
+                brandSubtitle: "Chef Catering Asiatico",
+                navHome: "Home",
+                navMenu: "Il Menu",
+                navEvents: "Eventi",
+                navContact: "Contatti",
+                cartBtn: "Carrello",
+                heroBadge: "Sion, Vallese • Consegna gratuita nella regione di Sion (5 km)",
+                heroTitle1: "L'arte della cucina asiatica",
+                heroTitle2: "su misura",
+                heroSubtitle: "Lo Chef Vieng prepara su ordinazione piatti asiatici autentici e raffinati per le vostre feste di famiglia, compleanni e pranzi aziendali.",
+                heroCtaMenu: "Scopri il menu (20 piatti)",
+                heroCtaEvents: "Eventi & Buffet",
+                feat1Title: "Fatto in casa su ordinazione",
+                feat1Desc: "Ingredienti freschi & ricette autentiche",
+                feat2Title: "Consegna gratuita (5 km)",
+                feat2Desc: "In tutta la regione di Sion",
+                feat3Title: "Ordine facile via WhatsApp",
+                feat3Desc: "Conferma rapida dallo Chef",
+                menuEyebrow: "Sapori & Tradizione",
+                menuTitle: "La Carta dello Chef",
+                menuSubtitle: "Selezionate i vostri piatti preferiti, regolate le quantità nel carrello e inviate l'ordine direttamente su WhatsApp. Prezzi indicativi in CHF.",
+                addBtn: "Aggiungi",
+                addedToast: "Aggiunto:",
+                cats: {
+                    all: "Tutti",
+                    entrees: "Antipasti",
+                    plats: "Piatti Caldi",
+                    sushis: "Sushi & Noodles",
+                    specialites: "Specialità dello Chef"
+                },
+                badges: {
+                    "Épicé": "Piccante",
+                    "Végétarien": "Vegetariano",
+                    "Signature": "Firma",
+                    "Frais": "Fresco"
+                },
+                eventsEyebrow: "Servizio Catering Su Misura",
+                eventsTitle: "Feste di famiglia & Pranzi aziendali",
+                eventsDesc: "Organizzate un compleanno, un battesimo, una cena tra amici o un evento aziendale in Vallese? Lo Chef Vieng adatta quantità, spezie e presentazioni per offrire un vero viaggio culinario.",
+                ev1Title: "Buffet & Assortimenti Conviviali",
+                ev1Desc: "Grandi vassoi di involtini primavera, dim sum, sushi e piatti in salsa da condividere.",
+                ev2Title: "Menu Personalizzati",
+                ev2Desc: "Opzioni vegetariane, senza glutine o livello di piccantezza su richiesta.",
+                ev3Title: "Consegna Puntuale & Gratuita",
+                ev3Desc: "Consegna gratuita nel raggio di 5 km intorno a Sion.",
+                evCta: "Richiedi un preventivo su WhatsApp",
+                evBadgeTitle: "Preparato il giorno stesso",
+                evBadgeSub: "Freschezza & gusto garantiti",
+                footerDesc: "Cucina asiatica autentica preparata su ordinazione per i vostri eventi privati e aziendali nella regione di Sion.",
+                footerZoneTitle: "Zona di consegna",
+                footerLoc: "Sion e dintorni (Vallese, Svizzera)",
+                footerFreeDel: "Consegna gratuita nella regione di Sion (5 km)",
+                footerContactTitle: "Ordina / Contatta",
+                footerContactDesc: "Per domande, allergie o richieste speciali, contattate direttamente lo Chef Vieng su WhatsApp.",
+                footerWaBtn: "Scrivi su WhatsApp",
+                footerCopy: "© 2026 Vieng - Chef Catering Asiatico. Tutti i diritti riservati.",
+                footerNote: "Prezzi indicativi in CHF • Sion, Vallese",
+                cartTitle: "Il Tuo Ordine",
+                cartEmptyTitle: "Il carrello è vuoto",
+                cartEmptyDesc: "Aggiungete piatti deliziosi dalla carta dello Chef Vieng.",
+                cartBrowse: "Sfoglia il menu",
+                formTitle: "I vostri dati",
+                labelName: "Nome completo *",
+                phName: "Es: Marco Rossi",
+                labelEvent: "Tipo di evento",
+                eventOptions: ["Festa di famiglia", "Pranzo aziendale", "Ordine privato"],
+                labelGuests: "Numero di ospiti",
+                labelDate: "Data & ora desiderate *",
+                phDate: "Es: Sabato 24 gen. alle 19:00",
+                labelAddress: "Indirizzo di consegna / Località *",
+                phAddress: "Es: Rue du Rhône 10, 1950 Sion",
+                labelNotes: "Commenti / Allergie",
+                phNotes: "Es: Senza arachidi, poco piccante...",
+                subtotalLabel: "Subtotale",
+                deliveryLabel: "Consegna (Sion, raggio 5 km)",
+                freeLabel: "Gratuita",
+                totalLabel: "Totale stimato",
+                waCheckoutBtn: "Invia ordine via WhatsApp",
+                waHint: "Il messaggio verrà inviato in francese tramite WhatsApp (+41 78 328 30 29).",
+                errEmptyCart: "Il carrello è vuoto!",
+                errFields: "Compilate nome, data e indirizzo.",
+                waHeader: "NUOVO ORDINE - VIENG CATERING ASIATICO",
+                waItems: "DETTAGLIO PIATTI :",
+                waDelivery: "Consegna: Gratuita (Sion, 5 km)",
+                waTotal: "TOTALE STIMATO :",
+                waClient: "DATI CLIENTE :",
+                waName: "Nome",
+                waEvent: "Evento",
+                waGuests: "Ospiti",
+                waDate: "Data & ora",
+                waAddress: "Indirizzo",
+                waNotes: "Note",
+                waFooter: "Grazie per confermare la disponibilità!",
+                waDirectQuote: "Buongiorno Chef Vieng, vorrei ricevere un preventivo per un servizio catering asiatico nella regione di Sion."
+            },
+            pt: {
+                brandSubtitle: "Chef Catering Asiático",
+                navHome: "Início",
+                navMenu: "A Ementa",
+                navEvents: "Eventos",
+                navContact: "Contacto",
+                cartBtn: "Carrinho",
+                heroBadge: "Sion, Valais • Entrega gratuita na região de Sion (5 km)",
+                heroTitle1: "A arte da cozinha asiática",
+                heroTitle2: "à medida",
+                heroSubtitle: "O Chef Vieng prepara por encomenda pratos asiáticos autênticos e requintados para as suas festas de família, aniversários e refeições de empresa.",
+                heroCtaMenu: "Descobrir a ementa (20 pratos)",
+                heroCtaEvents: "Eventos & Buffets",
+                feat1Title: "Caseiro por encomenda",
+                feat1Desc: "Ingredientes frescos & receitas autênticas",
+                feat2Title: "Entrega gratuita (5 km)",
+                feat2Desc: "Em toda a região de Sion",
+                feat3Title: "Encomenda fácil WhatsApp",
+                feat3Desc: "Confirmação rápida pelo Chef",
+                menuEyebrow: "Saber-Fazer & Sabores",
+                menuTitle: "A Ementa do Chef",
+                menuSubtitle: "Selecione os seus pratos favoritos, ajuste as quantidades no carrinho e envie o seu pedido diretamente pelo WhatsApp. Preços indicativos em CHF.",
+                addBtn: "Adicionar",
+                addedToast: "Adicionado:",
+                cats: {
+                    all: "Todos",
+                    entrees: "Entradas",
+                    plats: "Pratos Quentes",
+                    sushis: "Sushi & Noodles",
+                    specialites: "Especialidades do Chef"
+                },
+                badges: {
+                    "Épicé": "Picante",
+                    "Végétarien": "Vegetariano",
+                    "Signature": "Assinatura",
+                    "Frais": "Fresco"
+                },
+                eventsEyebrow: "Serviço Catering à Medida",
+                eventsTitle: "Festas de família & Refeições de empresa",
+                eventsDesc: "Está a organizar um aniversário, batizado, jantar com amigos ou seminário profissional no Valais? O Chef Vieng adapta quantidades, especiarias e apresentações para uma verdadeira viagem culinária.",
+                ev1Title: "Buffets & Pratos para Partilhar",
+                ev1Desc: "Grandes travessas de crepes chineses, dim sum, sushi e pratos quentes.",
+                ev2Title: "Ementas Personalizadas",
+                ev2Desc: "Opções vegetarianas, sem glúten ou nível de picante ao seu gosto.",
+                ev3Title: "Entrega Pontual & Gratuita",
+                ev3Desc: "Entrega oferecida num raio de 5 km à volta de Sion.",
+                evCta: "Pedir orçamento no WhatsApp",
+                evBadgeTitle: "Preparado no próprio dia",
+                evBadgeSub: "Frescura & sabor garantidos",
+                footerDesc: "Cozinha asiática autêntica preparada por encomenda para eventos privados e empresariais na região de Sion.",
+                footerZoneTitle: "Zona de entrega",
+                footerLoc: "Sion e arredores (Valais, Suíça)",
+                footerFreeDel: "Entrega gratuita na região de Sion (5 km)",
+                footerContactTitle: "Encomendar / Contactar",
+                footerContactDesc: "Para questões, alergias ou pedidos especiais, contacte diretamente o Chef Vieng pelo WhatsApp.",
+                footerWaBtn: "Escrever no WhatsApp",
+                footerCopy: "© 2026 Vieng - Chef Catering Asiático. Todos os direitos reservados.",
+                footerNote: "Preços indicativos em CHF • Sion, Valais",
+                cartTitle: "O Seu Pedido",
+                cartEmptyTitle: "O seu carrinho está vazio",
+                cartEmptyDesc: "Adicione pratos deliciosos da ementa do Chef Vieng.",
+                cartBrowse: "Ver ementa",
+                formTitle: "Os seus dados",
+                labelName: "Nome completo *",
+                phName: "Ex: João Silva",
+                labelEvent: "Tipo de evento",
+                eventOptions: ["Festa de família", "Refeição de empresa", "Encomenda privada"],
+                labelGuests: "Número de convidados",
+                labelDate: "Data & hora pretendidas *",
+                phDate: "Ex: Sábado 24 jan. às 19h00",
+                labelAddress: "Morada de entrega / Localidade *",
+                phAddress: "Ex: Rue du Rhône 10, 1950 Sion",
+                labelNotes: "Comentários / Alergias",
+                phNotes: "Ex: Sem amendoins, pouco picante...",
+                subtotalLabel: "Subtotal",
+                deliveryLabel: "Entrega (Sion, raio 5 km)",
+                freeLabel: "Gratuita",
+                totalLabel: "Total estimado",
+                waCheckoutBtn: "Enviar pedido via WhatsApp",
+                waHint: "A mensagem será enviada em francês através do WhatsApp (+41 78 328 30 29).",
+                errEmptyCart: "O seu carrinho está vazio!",
+                errFields: "Por favor preencha nome, data e morada.",
+                waHeader: "NOVO PEDIDO - VIENG CATERING ASIÁTICO",
+                waItems: "DETALHE DOS PRATOS :",
+                waDelivery: "Entrega: Gratuita (Sion, 5 km)",
+                waTotal: "TOTAL ESTIMADO :",
+                waClient: "DADOS DO CLIENTE :",
+                waName: "Nome",
+                waEvent: "Evento",
+                waGuests: "Convidados",
+                waDate: "Data & hora",
+                waAddress: "Morada",
+                waNotes: "Notas",
+                waFooter: "Por favor confirme a disponibilidade!",
+                waDirectQuote: "Olá Chef Vieng, gostaria de pedir um orçamento para um serviço de catering asiático na região de Sion."
+            }
+        };
+
+        /**
+         * Base de données des 20 plats traduits en 4 langues (FR, DE, IT, PT)
+         */
+        const MENU_ITEMS = [
+            // --- ENTRÉES (6) ---
+            {
+                id: 1, category: "entrees", price: 10.50, badges: [],
+                img: "https://images.unsplash.com/photo-1606502973842-f64bc2785fe5?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Nems croustillants au porc (4 pcs)",
+                    de: "Knusprige Frühlingsrollen mit Schweinefleisch (4 Stk.)",
+                    it: "Involtini fritti croccanti di maiale (4 pz)",
+                    pt: "Crepes chineses estaladiços de porco (4 un.)"
+                },
+                desc: {
+                    fr: "Rouleaux frits dorés et croustillants, farcis au porc, vermicelles et champignons noirs. Sauce nuoc-mâm.",
+                    de: "Goldbraune knusprige Rollen, gefüllt mit Schweinefleisch, Glasnudeln und Mu-Err-Pilzen. Nuoc-Mam-Sauce.",
+                    it: "Involtini fritti dorati e croccanti ripieni di maiale, vermicelli e funghi neri. Salsa nuoc-mâm.",
+                    pt: "Rolinhos fritos dourados e estaladiços recheados com porco, aletria de arroz e cogumelos pretos."
+                }
+            },
+            {
+                id: 2, category: "entrees", price: 12.00, badges: ["Frais"],
+                img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Rouleaux de printemps aux crevettes (2 pcs)",
+                    de: "Sommerrollen mit Garnelen (2 Stk.)",
+                    it: "Involtini primavera freschi ai gamberi (2 pz)",
+                    pt: "Rolos frescos de primavera com camarão (2 un.)"
+                },
+                desc: {
+                    fr: "Feuille de riz fraîche garnie de crevettes roses, menthe, vermicelles et légumes croquants. Sauce cacahuète.",
+                    de: "Frisches Reispapier mit Garnelen, Minze, Glasnudeln und knackigem Gemüse. Erdnusssauce.",
+                    it: "Sfoglia di riso fresca con gamberetti, menta, vermicelli e verdure croccanti. Salsa alle arachidi.",
+                    pt: "Folha de arroz fresca com camarão, hortelã, aletria e legumes crocantes. Molho de amendoim."
+                }
+            },
+            {
+                id: 3, category: "entrees", price: 13.50, badges: [],
+                img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Gyozas grillés au poulet et légumes (6 pcs)",
+                    de: "Gebratene Gyozas mit Huhn & Gemüse (6 Stk.)",
+                    it: "Gyoza alla piastra con pollo e verdure (6 pz)",
+                    pt: "Gyozas grelhadas de frango e legumes (6 un.)"
+                },
+                desc: {
+                    fr: "Raviolis japonais dorés à la poêle, farce fondante au poulet, gingembre et ciboule. Sauce soja-vinaigre.",
+                    de: "Japanische Teigtaschen goldbraun gebraten, gefüllt mit Huhn, Ingwer und Frühlingszwiebeln.",
+                    it: "Ravioli giapponesi dorati in padella ripieni di pollo, zenzero ed erba cipollina. Salsa soia.",
+                    pt: "Raviolis japoneses dourados na frigideira com recheio de frango, gengibre e cebolinho."
+                }
+            },
+            {
+                id: 4, category: "entrees", price: 11.00, badges: ["Épicé"],
+                img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Samossas de bœuf aux épices (4 pcs)",
+                    de: "Würzige Rindfleisch-Samosas (4 Stk.)",
+                    it: "Samosa di manzo speziati (4 pz)",
+                    pt: "Chamuças de vaca com especiarias (4 un.)"
+                },
+                desc: {
+                    fr: "Triangles croustillants farcis au bœuf haché parfumé au curry doux, coriandre et oignons caramélisés.",
+                    de: "Knusprige Teigdreiecke gefüllt mit Rinderhackfleisch, mildem Curry, Koriander und Zwiebeln.",
+                    it: "Triangoli croccanti ripieni di manzo macinato, curry dolce, coriandolo e cipolle caramellate.",
+                    pt: "Triângulos estaladiços recheados com carne de vaca picada, caril suave, coentros e cebola."
+                }
+            },
+            {
+                id: 5, category: "entrees", price: 15.00, badges: [],
+                img: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Tempura de crevettes royales (5 pcs)",
+                    de: "Riesengarnelen-Tempura (5 Stk.)",
+                    it: "Tempura di gamberoni reali (5 pz)",
+                    pt: "Tempura de camarão-tigre (5 un.)"
+                },
+                desc: {
+                    fr: "Crevettes royales enrobées d'une pâte à frire japonaise ultra-légère et aérienne, sauce tentsuyu.",
+                    de: "Riesengarnelen im hauchdünnen, knusprigen japanischen Tempurateig mit Tentsuyu-Dip.",
+                    it: "Gamberoni reali avvolti in una pastella giapponese leggerissima e croccante, salsa tentsuyu.",
+                    pt: "Camarões grandes envoltos em polme japonês ultra-leve e estaladiço com molho tentsuyu."
+                }
+            },
+            {
+                id: 6, category: "entrees", price: 14.00, badges: ["Végétarien", "Épicé"],
+                img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Salade de papaye verte (Som Tam)",
+                    de: "Grüner Papayasalat (Som Tam)",
+                    it: "Insalata di papaya verde (Som Tam)",
+                    pt: "Salada de papaia verde (Som Tam)"
+                },
+                desc: {
+                    fr: "Spécialité thaïlandaise fraîche et piquante : papaye râpée, tomates cerises, citron vert et cacahuètes.",
+                    de: "Frische, pikante thailändische Spezialität mit geraspelter Papaya, Limette und Erdnüssen.",
+                    it: "Specialità thailandese fresca e piccante con papaya grattugiata, pomodorini, lime e arachidi.",
+                    pt: "Especialidade tailandesa fresca e picante com papaia ralada, tomate cherry, lima e amendoins."
+                }
+            },
+
+            // --- PLATS CHAUDS (5) ---
+            {
+                id: 12, category: "plats", price: 25.00, badges: [],
+                img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Bœuf Loc Lac et riz parfumé",
+                    de: "Rindfleisch Loc Lac mit Duftreis",
+                    it: "Manzo Loc Lac con riso profumato",
+                    pt: "Vaca Loc Lac com arroz perfumado"
+                },
+                desc: {
+                    fr: "Cubes de bœuf tendres sautés au wok dans une sauce caramélisée au poivre noir, servis avec riz jasmin.",
+                    de: "Zarte Rindfleischwürfel im Wok mit karamellisierter Pfeffersauce, serviert mit Jasminreis.",
+                    it: "Cubetti di manzo tenero saltati al wok in salsa caramellata al pepe nero con riso gelsomino.",
+                    pt: "Cubos de vaca tenros salteados no wok em molho caramelizado de pimenta preta com arroz jasmim."
+                }
+            },
+            {
+                id: 13, category: "plats", price: 23.00, badges: ["Épicé"],
+                img: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Curry vert thaï au poulet",
+                    de: "Thailändisches grünes Hühner-Curry",
+                    it: "Curry verde thailandese al pollo",
+                    pt: "Caril verde tailandês de frango"
+                },
+                desc: {
+                    fr: "Émincé de poulet mijoté dans un lait de coco onctueux au curry vert, bambou et basilic sacré.",
+                    de: "Zartes Hühnerfleisch in cremiger Kokosmilch mit grünem Curry, Bambus und Thai-Basilikum.",
+                    it: "Pollo tenero in crema di latte di cocco al curry verde, bambù e basilico thailandese.",
+                    pt: "Frango tenro em leite de coco cremoso com caril verde, rebentos de bambu e manjericão tailandês."
+                }
+            },
+            {
+                id: 14, category: "plats", price: 24.50, badges: [],
+                img: "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Curry Massaman au bœuf",
+                    de: "Massaman-Curry mit Rindfleisch",
+                    it: "Curry Massaman di manzo",
+                    pt: "Caril Massaman de vaca"
+                },
+                desc: {
+                    fr: "Ragoût thaïlandais doux et parfumé aux épices chaudes, bœuf fondant, pommes de terre et cacahuètes.",
+                    de: "Mildes, aromatisches Thai-Curry mit geschmortem Rindfleisch, Kartoffeln und Erdnüssen.",
+                    it: "Stufato thailandese dolce e aromatico con manzo fondente, patate e arachidi tostate.",
+                    pt: "Guisado tailandês suave e aromático com carne de vaca tenra, batatas e amendoins."
+                }
+            },
+            {
+                id: 15, category: "plats", price: 22.00, badges: [],
+                img: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Poulet au caramel et gingembre",
+                    de: "Karamell-Ingwer-Hähnchen",
+                    it: "Pollo caramellato allo zenzero",
+                    pt: "Frango caramelizado com gengibre"
+                },
+                desc: {
+                    fr: "Morceaux de poulet dorés et laqués dans un caramel salé au gingembre frais et graines de sésame.",
+                    de: "Goldbraune Hähnchenstücke glasiert in salzigem Karamell mit frischem Ingwer und Sesam.",
+                    it: "Bocconcini di pollo dorati e laccati in caramello salato con zenzero fresco e sesamo.",
+                    pt: "Pedaços de frango dourados em caramelo salgado com gengibre fresco e sementes de sésamo."
+                }
+            },
+            {
+                id: 16, category: "plats", price: 22.50, badges: [],
+                img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Porc aigre-doux traditionnel",
+                    de: "Traditionelles Schweinefleisch süss-sauer",
+                    it: "Maiale in agrodolce tradizionale",
+                    pt: "Porco agridoce tradicional"
+                },
+                desc: {
+                    fr: "Beignets de porc croustillants enrobés d'une sauce aigre-douce maison à l'ananas frais et poivrons.",
+                    de: "Knuspriges Schweinefleisch in hausgemachter Süss-Sauer-Sauce mit frischer Ananas und Paprika.",
+                    it: "Bocconcini di maiale croccanti in salsa agrodolce fatta in casa con ananas fresco e peperoni.",
+                    pt: "Pedaços de porco estaladiços envolvidos em molho agridoce caseiro com ananás fresco e pimentos."
+                }
+            },
+
+            // --- SUSHIS & NOUILLES (5) ---
+            {
+                id: 9, category: "sushis", price: 24.00, badges: [],
+                img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Plateau Sushis & Makis Saumon-Thon (12 pcs)",
+                    de: "Sushi & Maki Platte Lachs-Thunfisch (12 Stk.)",
+                    it: "Piatto Sushi & Maki Salmone-Tonno (12 pz)",
+                    pt: "Prato Sushi & Maki Salmão-Atum (12 un.)"
+                },
+                desc: {
+                    fr: "Assortiment ultra-frais de nigiris et makis au saumon et thon rouge, wasabi, gingembre et sauce soja.",
+                    de: "Frische Auswahl an Nigiris und Makis mit Lachs und Thunfisch, dazu Wasabi und Ingwer.",
+                    it: "Assortimento freschissimo di nigiri e maki al salmone e tonno con wasabi, zenzero e soia.",
+                    pt: "Seleção ultra-fresca de nigiris e makis de salmão e atum com wasabi, gengibre e soja."
+                }
+            },
+            {
+                id: 10, category: "sushis", price: 16.50, badges: [],
+                img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "California Rolls Avocat-Crevette (8 pcs)",
+                    de: "California Rolls Avocado-Garnele (8 Stk.)",
+                    it: "California Rolls Avocado-Gambero (8 pz)",
+                    pt: "California Rolls Abacate-Camarão (8 un.)"
+                },
+                desc: {
+                    fr: "Makis inversés roulés dans des graines de sésame toastées, garnis d'avocat fondant et de crevette.",
+                    de: "Inside-Out-Rolls mit geröstetem Sesam, cremiger Avocado und knackigen Garnelen.",
+                    it: "Maki inversi con sesamo tostato, avocado cremoso e gambero fresco.",
+                    pt: "Makis invertidos com sésamo tostado, abacate cremoso e camarão fresco."
+                }
+            },
+            {
+                id: 18, category: "sushis", price: 22.00, badges: [],
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Ramen Tonkotsu traditionnel",
+                    de: "Traditionelles Tonkotsu-Ramen",
+                    it: "Ramen Tonkotsu tradizionale",
+                    pt: "Ramen Tonkotsu tradicional"
+                },
+                desc: {
+                    fr: "Bouillon riche mijoté longuement, nouilles ramen, porc chashu rôti, œuf mollet mariné et algue nori.",
+                    de: "Kräftige Brühe, Ramennudeln, zartes Chashu-Schweinefleisch, mariniertes Ei und Nori-Algen.",
+                    it: "Brodo ricco a lunga cottura, noodles ramen, maiale chashu, uovo marinato e alga nori.",
+                    pt: "Caldo rico de cozedura lenta, noodles ramen, porco chashu assado, ovo marinado e alga nori."
+                }
+            },
+            {
+                id: 19, category: "sushis", price: 21.50, badges: [],
+                img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Nouilles sautées au bœuf (Chow Mein)",
+                    de: "Gebratene Nudeln mit Rindfleisch (Chow Mein)",
+                    it: "Noodles saltati al manzo (Chow Mein)",
+                    pt: "Massa salteada com vaca (Chow Mein)"
+                },
+                desc: {
+                    fr: "Nouilles aux œufs sautées à feu vif avec fines tranches de bœuf mariné, carottes et chou chinois.",
+                    de: "Eiernudeln im Wok gebraten mit mariniertem Rindfleisch, Karotten und Chinakohl.",
+                    it: "Noodles all'uovo saltati a fuoco vivo con manzo marinato, carote e cavolo cinese.",
+                    pt: "Massa de ovo salteada em lume forte com tiras de vaca marinada, cenoura e couve chinesa."
+                }
+            },
+            {
+                id: 20, category: "sushis", price: 18.00, badges: [],
+                img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Riz cantonais spécial du Chef",
+                    de: "Kantonesischer gebratener Reis nach Art des Chefs",
+                    it: "Riso alla cantonese speciale dello Chef",
+                    pt: "Arroz cantonês especial do Chef"
+                },
+                desc: {
+                    fr: "Riz jasmin sauté au wok avec dés de porc laqué, petites crevettes, œuf brouillé, petits pois et ciboulette.",
+                    de: "Jasminreis gebraten mit gewürfeltem Schweinefleisch, Garnelen, Ei, Erbsen und Schnittlauch.",
+                    it: "Riso gelsomino saltato al wok con maiale laccato, gamberetti, uovo, piselli ed erba cipollina.",
+                    pt: "Arroz jasmim salteado no wok com porco lacado, camarões, ovo mexido, ervilhas e cebolinho."
+                }
+            },
+
+            // --- SPÉCIALITÉS DU CHEF (4) ---
+            {
+                id: 11, category: "specialites", price: 28.00, badges: ["Signature"],
+                img: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Canard laqué façon Pékin",
+                    de: "Peking-Ente nach Art des Hauses",
+                    it: "Anatra laccata alla pechinese",
+                    pt: "Pato lacado à Pequim"
+                },
+                desc: {
+                    fr: "Célèbre canard rôti à la peau croustillante et caramélisée, servi avec crêpes fines, concombre et sauce hoisin.",
+                    de: "Knusprig gebratene Ente mit karamellisierter Haut, Pfannkuchen, Gurke und Hoisin-Sauce.",
+                    it: "Famosa anatra arrosto dalla pelle croccante con crespelle sottili, cetrioli e salsa hoisin.",
+                    pt: "Famoso pato assado de pele estaladiça e caramelizada com panquecas finas, pepino e molho hoisin."
+                }
+            },
+            {
+                id: 17, category: "specialites", price: 23.50, badges: ["Signature"],
+                img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Pad Thaï aux crevettes",
+                    de: "Pad Thai mit Garnelen",
+                    it: "Pad Thai ai gamberi",
+                    pt: "Pad Thai de camarão"
+                },
+                desc: {
+                    fr: "Nouilles de riz sautées au wok avec crevettes, œuf, tofu, pousses de soja, sauce tamarin et cacahuètes.",
+                    de: "Reisnudeln im Wok mit Garnelen, Ei, Tofu, Sojasprossen, Tamarindensauce und Erdnüssen.",
+                    it: "Noodles di riso saltati con gamberi, uovo, tofu, germogli di soia, tamarindo e arachidi.",
+                    pt: "Massa de arroz salteada com camarão, ovo, tofu, rebentos de soja, tamarindo e amendoins."
+                }
+            },
+            {
+                id: 7, category: "specialites", price: 14.50, badges: [],
+                img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Assortiment Dim Sum vapeur (6 pcs)",
+                    de: "Gedämpfte Dim-Sum-Auswahl (6 Stk.)",
+                    it: "Assortimento Dim Sum al vapore (6 pz)",
+                    pt: "Sortido de Dim Sum a vapor (6 un.)"
+                },
+                desc: {
+                    fr: "Sélection du Chef cuite au panier en bambou : Hakao aux crevettes, Siu Mai au porc et légumes.",
+                    de: "Chef-Auswahl im Bambuskorb gedämpft: Hakao mit Garnelen, Siu Mai mit Schweinefleisch und Gemüse.",
+                    it: "Selezione dello Chef cotta nel cestello di bambù: Hakao ai gamberi, Siu Mai al maiale e verdure.",
+                    pt: "Seleção do Chef cozida a vapor em cesto de bambu: Hakao de camarão, Siu Mai de porco e legumes."
+                }
+            },
+            {
+                id: 8, category: "specialites", price: 15.50, badges: [],
+                img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80",
+                name: {
+                    fr: "Gua Bao au porc braisé (2 pcs)",
+                    de: "Gua Bao mit geschmortem Schweinefleisch (2 Stk.)",
+                    it: "Gua Bao al maiale brasato (2 pz)",
+                    pt: "Gua Bao de porco estufado (2 un.)"
+                },
+                desc: {
+                    fr: "Petits pains vapeur moelleux garnis de porc confit fondant, pickles croquants, coriandre et cacahuètes.",
+                    de: "Fluffige Dampfbrötchen gefüllt mit zartem Schweinefleisch, eingelegtem Gemüse und Koriander.",
+                    it: "Morbidi panini al vapore ripieni di maiale fondente, verdure croccanti, coriandolo e arachidi.",
+                    pt: "Pãezinhos fofos a vapor recheados com porco desfiado, picles crocantes, coentros e amendoins."
+                }
+            }
+        ];
+
+        // État global
+        let currentLang = 'fr';
+        let currentCategory = 'all';
+        let cart = {}; // { id: quantity }
+
+        // Initialisation
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            applyTranslations();
+            renderCategoryFilters();
+            renderMenu();
+            updateCartUI();
+        });
+
+        /**
+         * Changer la langue du site dynamiquement
+         */
+        function setLanguage(lang) {
+            if (!I18N[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Mettre à jour l'état visuel des boutons de langue
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.langBtn === lang) {
+                    btn.classList.add('bg-gold', 'text-lacquer-deep');
+                    btn.classList.remove('text-ivory-muted', 'hover:text-gold-light');
+                } else {
+                    btn.classList.remove('bg-gold', 'text-lacquer-deep');
+                    btn.classList.add('text-ivory-muted', 'hover:text-gold-light');
+                }
+            });
+
+            applyTranslations();
+            renderCategoryFilters();
+            renderMenu();
+            updateCartUI();
+        }
+
+        /**
+         * Appliquer les traductions aux éléments statiques
+         */
+        function applyTranslations() {
+            const t = I18N[currentLang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+
+            // Traduire les options du sélecteur d'événement
+            const eventSelect = document.getElementById('cust-event');
+            if (eventSelect && t.eventOptions) {
+                const prevIndex = eventSelect.selectedIndex >= 0 ? eventSelect.selectedIndex : 0;
+                eventSelect.innerHTML = t.eventOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+                eventSelect.selectedIndex = prevIndex < t.eventOptions.length ? prevIndex : 0;
+            }
+        }
+
+        /**
+         * Générer les onglets de filtre selon la langue active
+         */
+        function renderCategoryFilters() {
+            const container = document.getElementById('category-filters');
+            const t = I18N[currentLang];
+            const counts = {
+                all: MENU_ITEMS.length,
+                entrees: MENU_ITEMS.filter(i => i.category === 'entrees').length,
+                plats: MENU_ITEMS.filter(i => i.category === 'plats').length,
+                sushis: MENU_ITEMS.filter(i => i.category === 'sushis').length,
+                specialites: MENU_ITEMS.filter(i => i.category === 'specialites').length,
+            };
+
+            const cats = ['all', 'entrees', 'plats', 'sushis', 'specialites'];
+            container.innerHTML = cats.map(catKey => {
+                const isActive = currentCategory === catKey;
+                const activeClasses = "bg-gradient-to-r from-gold-dark via-gold to-gold-light text-lacquer-deep border-gold shadow-md shadow-gold/20";
+                const inactiveClasses = "bg-lacquer-card text-ivory-muted border-lacquer-border hover:border-gold/60 hover:text-ivory";
+                return `
+                    <button onclick="selectCategory('${catKey}')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-all duration-200 ${isActive ? activeClasses : inactiveClasses}">
+                        ${t.cats[catKey]} (${counts[catKey]})
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catKey) {
+            currentCategory = catKey;
+            renderCategoryFilters();
+            renderMenu();
+        }
+
+        /**
+         * Afficher la grille des 20 plats
+         */
+        function renderMenu() {
+            const grid = document.getElementById("menu-grid");
+            const t = I18N[currentLang];
+            const filtered = currentCategory === "all"
+                ? MENU_ITEMS
+                : MENU_ITEMS.filter(item => item.category === currentCategory);
+
+            grid.innerHTML = filtered.map(dish => {
+                const dishName = dish.name[currentLang] || dish.name.fr;
+                const dishDesc = dish.desc[currentLang] || dish.desc.fr;
+                const catLabel = t.cats[dish.category] || dish.category;
+
+                const badgesHtml = dish.badges.map(badge => {
+                    const label = t.badges[badge] || badge;
+                    if (badge === "Épicé") {
+                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-vermilion text-ivory border border-gold/40 backdrop-blur-sm">🌶️ ${label}</span>`;
+                    } else if (badge === "Végétarien") {
+                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-jade text-ivory border border-gold/40 backdrop-blur-sm">🌱 ${label}</span>`;
+                    } else if (badge === "Signature") {
+                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold text-lacquer-deep shadow-sm">★ ${label}</span>`;
+                    }
+                    return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-lacquer-deep/85 text-ivory border border-gold/30 backdrop-blur-sm">${label}</span>`;
+                }).join("");
+
+                return `
+                    <article class="dish-card ornate-corners bg-lacquer-card border border-lacquer-border hover:border-gold/70 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:shadow-black/50 group">
+                        <div class="relative h-48 overflow-hidden bg-lacquer-deep">
+                            <img src="${dish.img}" 
+                                 alt="${dishName}" 
+                                 loading="lazy"
+                                 onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
+                                 class="dish-img w-full h-full object-cover transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-lacquer-card via-transparent to-transparent"></div>
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+                                ${badgesHtml}
+                            </div>
+                            <span class="absolute bottom-2.5 left-3 text-[10px] uppercase tracking-wider text-gold-light font-semibold bg-lacquer-deep/80 border border-gold/30 px-2 py-0.5 rounded backdrop-blur-sm">
+                                ${catLabel}
+                            </span>
+                        </div>
+
+                        <div class="p-4 flex-1 flex flex-col">
+                            <h3 class="font-serif text-base font-bold text-ivory leading-snug group-hover:text-gold-light transition-colors mb-2">
+                                ${dishName}
+                            </h3>
+                            <p class="text-xs text-ivory-muted leading-relaxed mb-4 flex-1">
+                                ${dishDesc}
+                            </p>
+
+                            <div class="pt-3 border-t border-gold/20 flex items-center justify-between gap-2">
+                                <span class="text-gold-light font-bold text-base">
+                                    ${dish.price.toFixed(2)} <span class="text-xs font-normal text-gold/80">CHF</span>
+                                </span>
+                                <button onclick="addToCart(${dish.id})" class="px-3.5 py-2 rounded-full bg-jade hover:bg-jade-light text-ivory border border-gold/50 hover:border-gold-light text-xs font-bold transition-all duration-200 flex items-center gap-1.5 active:scale-95 shadow-md">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>${t.addBtn}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        function addToCart(id) {
+            const dish = MENU_ITEMS.find(item => item.id === id);
+            if (!dish) return;
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+            showToast(`${I18N[currentLang].addedToast} ${dish.name[currentLang] || dish.name.fr}`);
+        }
+
+        function changeQuantity(id, delta) {
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) delete cart[id];
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            delete cart[id];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const listEl = document.getElementById("cart-items-list");
+            const emptyEl = document.getElementById("cart-empty");
+            const formEl = document.getElementById("cart-checkout-form");
+            const footerEl = document.getElementById("cart-footer");
+
+            const headerCount = document.getElementById("header-cart-count");
+            const headerTotal = document.getElementById("header-cart-total");
+            const subtotalEl = document.getElementById("cart-subtotal");
+            const totalEl = document.getElementById("cart-total");
+
+            let totalItems = 0;
+            let totalPrice = 0;
+            const entries = Object.entries(cart);
+
+            if (entries.length === 0) {
+                emptyEl.classList.remove("hidden");
+                listEl.classList.add("hidden");
+                formEl.classList.add("hidden");
+                footerEl.classList.add("hidden");
+                headerCount.classList.add("hidden");
+                headerTotal.textContent = "0.00 CHF";
+                return;
+            }
+
+            emptyEl.classList.add("hidden");
+            listEl.classList.remove("hidden");
+            formEl.classList.remove("hidden");
+            footerEl.classList.remove("hidden");
+
+            listEl.innerHTML = entries.map(([id, qty]) => {
+                const dish = MENU_ITEMS.find(d => d.id === Number(id));
+                const dishName = dish.name[currentLang] || dish.name.fr;
+                const lineTotal = dish.price * qty;
+                totalItems += qty;
+                totalPrice += lineTotal;
+
+                return `
+                    <div class="flex gap-3 p-3 rounded-xl bg-lacquer-deep border border-gold/25">
+                        <img src="${dish.img}" alt="${dishName}" onerror="this.src='${FALLBACK_IMG}'" class="w-16 h-16 rounded-lg object-cover shrink-0 border border-gold/20">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="text-sm font-semibold text-ivory truncate">${dishName}</h4>
+                                <button onclick="removeFromCart(${dish.id})" class="text-ivory-muted hover:text-vermilion-bright transition-colors p-0.5">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gold-light font-bold mt-0.5">${lineTotal.toFixed(2)} CHF</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="changeQuantity(${dish.id}, -1)" class="w-6 h-6 rounded bg-lacquer border border-gold/40 hover:border-gold text-ivory flex items-center justify-center text-xs transition-colors">−</button>
+                                <span class="text-xs font-bold text-ivory w-5 text-center">${qty}</span>
+                                <button onclick="changeQuantity(${dish.id}, 1)" class="w-6 h-6 rounded bg-lacquer border border-gold/40 hover:border-gold text-ivory flex items-center justify-center text-xs transition-colors">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            headerCount.textContent = totalItems;
+            headerCount.classList.remove("hidden");
+            headerTotal.textContent = `${totalPrice.toFixed(2)} CHF`;
+            subtotalEl.textContent = `${totalPrice.toFixed(2)} CHF`;
+            totalEl.textContent = `${totalPrice.toFixed(2)} CHF`;
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById("cart-drawer");
+            const overlay = document.getElementById("cart-overlay");
+            if (open) {
+                overlay.classList.remove("hidden");
+                setTimeout(() => drawer.classList.remove("translate-x-full"), 10);
+                document.body.style.overflow = "hidden";
+            } else {
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => overlay.classList.add("hidden"), 300);
+                document.body.style.overflow = "";
+            }
+        }
+
+        function showToast(message, isError = false) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = `toast-enter px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2 border backdrop-blur-md ${
+                isError
+                ? "bg-vermilion border-gold/60 text-ivory"
+                : "bg-lacquer-deep/95 border-gold text-ivory"
+            }`;
+            toast.innerHTML = isError
+                ? `<i data-lucide="alert-circle" class="w-4 h-4"></i><span>${message}</span>`
+                : `<i data-lucide="check-circle" class="w-4 h-4 text-gold-light"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(10px)";
+                toast.style.transition = "all 0.3s ease";
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        /**
+         * Envoi de la commande via WhatsApp vers +41 78 328 30 29
+         * Toujours strictement en FRANÇAIS, quelle que soit la langue sélectionnée sur le site.
+         */
+        function sendOrderViaWhatsApp() {
+            const t = I18N[currentLang];
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                showToast(t.errEmptyCart, true);
+                return;
+            }
+
+            const name = document.getElementById("cust-name").value.trim();
+            const eventSelect = document.getElementById("cust-event");
+            const eventIndex = eventSelect.selectedIndex >= 0 ? eventSelect.selectedIndex : 0;
+            // Toujours récupérer le libellé de l'événement en français
+            const eventTypeFr = I18N.fr.eventOptions[eventIndex] || I18N.fr.eventOptions[0];
+            const guests = document.getElementById("cust-guests").value.trim();
+            const datetime = document.getElementById("cust-datetime").value.trim();
+            const address = document.getElementById("cust-address").value.trim();
+            const notes = document.getElementById("cust-notes").value.trim();
+
+            if (!name || !datetime || !address) {
+                showToast(t.errFields, true);
+                return;
+            }
+
+            let total = 0;
+            let totalPortions = 0;
+            let message = `Bonjour Chef Vieng, voici ma commande :\n\n`;
+            message += `🍜 *DÉTAIL DU PANIER*\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+
+            entries.forEach(([id, qty]) => {
+                const dish = MENU_ITEMS.find(d => d.id === Number(id));
+                const dishNameFr = dish.name.fr;
+                const dishDescFr = dish.desc.fr;
+                const unitPrice = dish.price.toFixed(2);
+                const lineTotal = dish.price * qty;
+                total += lineTotal;
+                totalPortions += qty;
+                message += `• ${qty}x *${dishNameFr}* — CHF ${lineTotal.toFixed(2)} (CHF ${unitPrice} / pce)\n`;
+                message += `  _${dishDescFr}_\n\n`;
+            });
+
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `📦 Nombre total de portions : *${totalPortions}*\n`;
+            message += `🚚 Livraison : *Gratuite* (dans un rayon de 5 km autour de Sion)\n`;
+            message += `💰 *TOTAL ESTIMÉ : CHF ${total.toFixed(2)}*\n\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `👤 *INFORMATIONS CLIENT*\n`;
+            message += `• Nom : ${name}\n`;
+            message += `• Type d'événement : ${eventTypeFr}\n`;
+            if (guests) message += `• Nombre de convives : ${guests}\n`;
+            message += `• Date & heure souhaitées : ${datetime}\n`;
+            message += `• Adresse de livraison : ${address}\n`;
+            if (notes) message += `• Remarques / Allergies : ${notes}\n`;
+            message += `\nMerci de me confirmer la disponibilité et les détails de la livraison ! 🙏`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function openDirectWhatsAppEvent() {
+            // Toujours envoyer la demande de devis en français
+            const msg = I18N.fr.waDirectQuote;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank");
+        }
+    </script>
+</body>
+</html>
