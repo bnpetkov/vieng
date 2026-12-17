@@ -146,6 +146,51 @@
             height: 1px;
             background: linear-gradient(90deg, transparent, #D4AF37, transparent);
         }
+
+        /* Photos des plats : couleurs plus riches et appétissantes au survol */
+        .dish-img {
+            filter: saturate(1.08) contrast(1.04);
+        }
+        .dish-card:hover .dish-img {
+            filter: saturate(1.22) contrast(1.08) brightness(1.03);
+        }
+
+        /* Cachet impérial rouge sur les plats Signature */
+        .hanko-seal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border: 1px solid #F3CE68;
+            border-radius: 2px;
+            background: #9E1B1B;
+            color: #FAF3E0;
+            font-size: 8px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        /* Séparateur décoratif "nuages Ruyi" entre les sections */
+        .cloud-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            opacity: 0.55;
+        }
+        .cloud-divider svg { color: #D4AF37; }
+        .cloud-divider .line {
+            flex: 1;
+            max-width: 160px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+
+        /* Onglets de catégorie : liseré impérial sur l'onglet actif */
+        .cat-active {
+            box-shadow: 0 0 0 1px #D4AF37 inset, 0 4px 14px -4px rgba(200, 42, 42, 0.45);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-gold-light">
@@ -327,6 +372,14 @@
         </div>
     </section>
 
+    <div class="cloud-divider px-6 py-2">
+        <span class="line"></span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 15c-2 0-3.2-1.6-2.6-3.4C3.9 10 5.4 9.3 6.8 9.6 7.1 7.5 9 6 11.1 6.4c1.6.3 2.7 1.5 3 3 1.6-.6 3.4.2 3.9 1.8.5 1.6-.4 3.2-2 3.6.5 1.3-.2 2.8-1.6 3.1-1 .2-2-.2-2.6-1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="line"></span>
+    </div>
+
     <!-- ==================== SECTION MENU INTERACTIF ==================== -->
     <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <!-- En-tête de section -->
@@ -354,6 +407,14 @@
             <!-- Injecté dynamiquement par JavaScript -->
         </div>
     </section>
+
+    <div class="cloud-divider px-6 py-2">
+        <span class="line"></span>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 15c-2 0-3.2-1.6-2.6-3.4C3.9 10 5.4 9.3 6.8 9.6 7.1 7.5 9 6 11.1 6.4c1.6.3 2.7 1.5 3 3 1.6-.6 3.4.2 3.9 1.8.5 1.6-.4 3.2-2 3.6.5 1.3-.2 2.8-1.6 3.1-1 .2-2-.2-2.6-1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="line"></span>
+    </div>
 
     <!-- ==================== SECTION ÉVÉNEMENTS & ENTREPRISES ==================== -->
     <section id="evenements" class="py-20 bg-lacquer/80 border-y border-gold/25 relative overflow-hidden">
@@ -640,6 +701,17 @@
                     "Signature": "Signature",
                     "Frais": "Frais"
                 },
+                allergensLabel: "Allergènes",
+                allergens: {
+                    gluten: "Gluten",
+                    crustaces: "Crustacés",
+                    oeufs: "Œufs",
+                    poisson: "Poisson",
+                    arachides: "Arachides",
+                    soja: "Soja",
+                    sesame: "Sésame",
+                    lait: "Lait"
+                },
                 eventsEyebrow: "Service Traiteur Sur Mesure",
                 eventsTitle: "Fêtes familiales & Repas d'entreprise",
                 eventsDesc: "Vous organisez un anniversaire, un baptême, un dîner entre amis ou un séminaire professionnel dans le Valais ? Le Chef Vieng adapte ses quantités, son niveau d'épices et ses présentations pour offrir à vos convives un véritable voyage culinaire en Asie.",
@@ -735,6 +807,17 @@
                     "Végétarien": "Vegetarisch",
                     "Signature": "Signatur",
                     "Frais": "Frisch"
+                },
+                allergensLabel: "Allergene",
+                allergens: {
+                    gluten: "Gluten",
+                    crustaces: "Krebstiere",
+                    oeufs: "Eier",
+                    poisson: "Fisch",
+                    arachides: "Erdnüsse",
+                    soja: "Soja",
+                    sesame: "Sesam",
+                    lait: "Milch"
                 },
                 eventsEyebrow: "Catering-Service nach Mass",
                 eventsTitle: "Familienfeiern & Firmenessen",
@@ -832,6 +915,17 @@
                     "Signature": "Firma",
                     "Frais": "Fresco"
                 },
+                allergensLabel: "Allergeni",
+                allergens: {
+                    gluten: "Glutine",
+                    crustaces: "Crostacei",
+                    oeufs: "Uova",
+                    poisson: "Pesce",
+                    arachides: "Arachidi",
+                    soja: "Soia",
+                    sesame: "Sesamo",
+                    lait: "Latte"
+                },
                 eventsEyebrow: "Servizio Catering Su Misura",
                 eventsTitle: "Feste di famiglia & Pranzi aziendali",
                 eventsDesc: "Organizzate un compleanno, un battesimo, una cena tra amici o un evento aziendale in Vallese? Lo Chef Vieng adatta quantità, spezie e presentazioni per offrire un vero viaggio culinario.",
@@ -928,6 +1022,17 @@
                     "Signature": "Assinatura",
                     "Frais": "Fresco"
                 },
+                allergensLabel: "Alergénios",
+                allergens: {
+                    gluten: "Glúten",
+                    crustaces: "Crustáceos",
+                    oeufs: "Ovos",
+                    poisson: "Peixe",
+                    arachides: "Amendoim",
+                    soja: "Soja",
+                    sesame: "Sésamo",
+                    lait: "Leite"
+                },
                 eventsEyebrow: "Serviço Catering à Medida",
                 eventsTitle: "Festas de família & Refeições de empresa",
                 eventsDesc: "Está a organizar um aniversário, batizado, jantar com amigos ou seminário profissional no Valais? O Chef Vieng adapta quantidades, especiarias e apresentações para uma verdadeira viagem culinária.",
@@ -995,7 +1100,7 @@
         const MENU_ITEMS = [
             // --- ENTRÉES (6) ---
             {
-                id: 1, category: "entrees", price: 10.50, badges: [],
+                id: 1, category: "entrees", price: 10.50, badges: [], allergens: ["gluten", "poisson"],
                 img: "https://images.unsplash.com/photo-1606502973842-f64bc2785fe5?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Nems croustillants au porc (4 pcs)",
@@ -1004,14 +1109,14 @@
                     pt: "Crepes chineses estaladiços de porco (4 un.)"
                 },
                 desc: {
-                    fr: "Rouleaux frits dorés et croustillants, farcis au porc, vermicelles et champignons noirs. Sauce nuoc-mâm.",
+                    fr: "Rouleaux frits dorés et croustillants, farcis au porc, vermicelles et champignons noirs. Sauce nuoc-mâm. Un craquant irrésistible à chaque bouchée.",
                     de: "Goldbraune knusprige Rollen, gefüllt mit Schweinefleisch, Glasnudeln und Mu-Err-Pilzen. Nuoc-Mam-Sauce.",
                     it: "Involtini fritti dorati e croccanti ripieni di maiale, vermicelli e funghi neri. Salsa nuoc-mâm.",
                     pt: "Rolinhos fritos dourados e estaladiços recheados com porco, aletria de arroz e cogumelos pretos."
                 }
             },
             {
-                id: 2, category: "entrees", price: 12.00, badges: ["Frais"],
+                id: 2, category: "entrees", price: 12.00, badges: ["Frais"], allergens: ["crustaces", "arachides"],
                 img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Rouleaux de printemps aux crevettes (2 pcs)",
@@ -1020,14 +1125,14 @@
                     pt: "Rolos frescos de primavera com camarão (2 un.)"
                 },
                 desc: {
-                    fr: "Feuille de riz fraîche garnie de crevettes roses, menthe, vermicelles et légumes croquants. Sauce cacahuète.",
+                    fr: "Feuille de riz fraîche garnie de crevettes roses, menthe, vermicelles et légumes croquants. Sauce cacahuète. Fraîcheur et légèreté garanties, parfait pour commencer en douceur.",
                     de: "Frisches Reispapier mit Garnelen, Minze, Glasnudeln und knackigem Gemüse. Erdnusssauce.",
                     it: "Sfoglia di riso fresca con gamberetti, menta, vermicelli e verdure croccanti. Salsa alle arachidi.",
                     pt: "Folha de arroz fresca com camarão, hortelã, aletria e legumes crocantes. Molho de amendoim."
                 }
             },
             {
-                id: 3, category: "entrees", price: 13.50, badges: [],
+                id: 3, category: "entrees", price: 13.50, badges: [], allergens: ["gluten", "soja"],
                 img: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Gyozas grillés au poulet et légumes (6 pcs)",
@@ -1036,14 +1141,14 @@
                     pt: "Gyozas grelhadas de frango e legumes (6 un.)"
                 },
                 desc: {
-                    fr: "Raviolis japonais dorés à la poêle, farce fondante au poulet, gingembre et ciboule. Sauce soja-vinaigre.",
+                    fr: "Raviolis japonais dorés à la poêle, farce fondante au poulet, gingembre et ciboule. Sauce soja-vinaigre. Une bouchée juteuse et parfumée, délicatement croustillante en dessous.",
                     de: "Japanische Teigtaschen goldbraun gebraten, gefüllt mit Huhn, Ingwer und Frühlingszwiebeln.",
                     it: "Ravioli giapponesi dorati in padella ripieni di pollo, zenzero ed erba cipollina. Salsa soia.",
                     pt: "Raviolis japoneses dourados na frigideira com recheio de frango, gengibre e cebolinho."
                 }
             },
             {
-                id: 4, category: "entrees", price: 11.00, badges: ["Épicé"],
+                id: 4, category: "entrees", price: 11.00, badges: ["Épicé"], allergens: ["gluten"],
                 img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Samossas de bœuf aux épices (4 pcs)",
@@ -1052,14 +1157,14 @@
                     pt: "Chamuças de vaca com especiarias (4 un.)"
                 },
                 desc: {
-                    fr: "Triangles croustillants farcis au bœuf haché parfumé au curry doux, coriandre et oignons caramélisés.",
+                    fr: "Triangles croustillants farcis au bœuf haché parfumé au curry doux, coriandre et oignons caramélisés. Épicé juste ce qu'il faut, parfumé et réconfortant.",
                     de: "Knusprige Teigdreiecke gefüllt mit Rinderhackfleisch, mildem Curry, Koriander und Zwiebeln.",
                     it: "Triangoli croccanti ripieni di manzo macinato, curry dolce, coriandolo e cipolle caramellate.",
                     pt: "Triângulos estaladiços recheados com carne de vaca picada, caril suave, coentros e cebola."
                 }
             },
             {
-                id: 5, category: "entrees", price: 15.00, badges: [],
+                id: 5, category: "entrees", price: 15.00, badges: [], allergens: ["crustaces", "gluten", "oeufs"],
                 img: "https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Tempura de crevettes royales (5 pcs)",
@@ -1068,14 +1173,14 @@
                     pt: "Tempura de camarão-tigre (5 un.)"
                 },
                 desc: {
-                    fr: "Crevettes royales enrobées d'une pâte à frire japonaise ultra-légère et aérienne, sauce tentsuyu.",
+                    fr: "Crevettes royales enrobées d'une pâte à frire japonaise ultra-légère et aérienne, sauce tentsuyu. Un contraste parfait entre croustillant et moelleux iodé.",
                     de: "Riesengarnelen im hauchdünnen, knusprigen japanischen Tempurateig mit Tentsuyu-Dip.",
                     it: "Gamberoni reali avvolti in una pastella giapponese leggerissima e croccante, salsa tentsuyu.",
                     pt: "Camarões grandes envoltos em polme japonês ultra-leve e estaladiço com molho tentsuyu."
                 }
             },
             {
-                id: 6, category: "entrees", price: 14.00, badges: ["Végétarien", "Épicé"],
+                id: 6, category: "entrees", price: 14.00, badges: ["Végétarien", "Épicé"], allergens: ["arachides", "soja"],
                 img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Salade de papaye verte (Som Tam)",
@@ -1084,7 +1189,7 @@
                     pt: "Salada de papaia verde (Som Tam)"
                 },
                 desc: {
-                    fr: "Spécialité thaïlandaise fraîche et piquante : papaye râpée, tomates cerises, citron vert et cacahuètes.",
+                    fr: "Spécialité thaïlandaise fraîche et piquante : papaye râpée, tomates cerises, citron vert et cacahuètes. Un équilibre vif entre acidité, piquant et croquant.",
                     de: "Frische, pikante thailändische Spezialität mit geraspelter Papaya, Limette und Erdnüssen.",
                     it: "Specialità thailandese fresca e piccante con papaya grattugiata, pomodorini, lime e arachidi.",
                     pt: "Especialidade tailandesa fresca e picante com papaia ralada, tomate cherry, lima e amendoins."
@@ -1093,7 +1198,7 @@
 
             // --- PLATS CHAUDS (5) ---
             {
-                id: 12, category: "plats", price: 25.00, badges: [],
+                id: 12, category: "plats", price: 25.00, badges: [], allergens: ["soja"],
                 img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Bœuf Loc Lac et riz parfumé",
@@ -1102,14 +1207,14 @@
                     pt: "Vaca Loc Lac com arroz perfumado"
                 },
                 desc: {
-                    fr: "Cubes de bœuf tendres sautés au wok dans une sauce caramélisée au poivre noir, servis avec riz jasmin.",
+                    fr: "Cubes de bœuf tendres sautés au wok dans une sauce caramélisée au poivre noir, servis avec riz jasmin. Un classique khmer-vietnamien gourmand, servi bien chaud.",
                     de: "Zarte Rindfleischwürfel im Wok mit karamellisierter Pfeffersauce, serviert mit Jasminreis.",
                     it: "Cubetti di manzo tenero saltati al wok in salsa caramellata al pepe nero con riso gelsomino.",
                     pt: "Cubos de vaca tenros salteados no wok em molho caramelizado de pimenta preta com arroz jasmim."
                 }
             },
             {
-                id: 13, category: "plats", price: 23.00, badges: ["Épicé"],
+                id: 13, category: "plats", price: 23.00, badges: ["Épicé"], allergens: ["crustaces", "poisson"],
                 img: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Curry vert thaï au poulet",
@@ -1118,14 +1223,14 @@
                     pt: "Caril verde tailandês de frango"
                 },
                 desc: {
-                    fr: "Émincé de poulet mijoté dans un lait de coco onctueux au curry vert, bambou et basilic sacré.",
+                    fr: "Émincé de poulet mijoté dans un lait de coco onctueux au curry vert, bambou et basilic sacré. Onctueux, parfumé et délicatement relevé.",
                     de: "Zartes Hühnerfleisch in cremiger Kokosmilch mit grünem Curry, Bambus und Thai-Basilikum.",
                     it: "Pollo tenero in crema di latte di cocco al curry verde, bambù e basilico thailandese.",
                     pt: "Frango tenro em leite de coco cremoso com caril verde, rebentos de bambu e manjericão tailandês."
                 }
             },
             {
-                id: 14, category: "plats", price: 24.50, badges: [],
+                id: 14, category: "plats", price: 24.50, badges: [], allergens: ["arachides", "crustaces", "poisson"],
                 img: "https://images.unsplash.com/photo-1574484284002-952d92456975?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Curry Massaman au bœuf",
@@ -1134,14 +1239,14 @@
                     pt: "Caril Massaman de vaca"
                 },
                 desc: {
-                    fr: "Ragoût thaïlandais doux et parfumé aux épices chaudes, bœuf fondant, pommes de terre et cacahuètes.",
+                    fr: "Ragoût thaïlandais doux et parfumé aux épices chaudes, bœuf fondant, pommes de terre et cacahuètes. Réconfortant, riche en saveurs et fondant en bouche.",
                     de: "Mildes, aromatisches Thai-Curry mit geschmortem Rindfleisch, Kartoffeln und Erdnüssen.",
                     it: "Stufato thailandese dolce e aromatico con manzo fondente, patate e arachidi tostate.",
                     pt: "Guisado tailandês suave e aromático com carne de vaca tenra, batatas e amendoins."
                 }
             },
             {
-                id: 15, category: "plats", price: 22.00, badges: [],
+                id: 15, category: "plats", price: 22.00, badges: [], allergens: ["sesame", "soja"],
                 img: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Poulet au caramel et gingembre",
@@ -1150,14 +1255,14 @@
                     pt: "Frango caramelizado com gengibre"
                 },
                 desc: {
-                    fr: "Morceaux de poulet dorés et laqués dans un caramel salé au gingembre frais et graines de sésame.",
+                    fr: "Morceaux de poulet dorés et laqués dans un caramel salé au gingembre frais et graines de sésame. Sucré-salé addictif, à la fois croustillant et fondant.",
                     de: "Goldbraune Hähnchenstücke glasiert in salzigem Karamell mit frischem Ingwer und Sesam.",
                     it: "Bocconcini di pollo dorati e laccati in caramello salato con zenzero fresco e sesamo.",
                     pt: "Pedaços de frango dourados em caramelo salgado com gengibre fresco e sementes de sésamo."
                 }
             },
             {
-                id: 16, category: "plats", price: 22.50, badges: [],
+                id: 16, category: "plats", price: 22.50, badges: [], allergens: ["gluten", "oeufs"],
                 img: "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Porc aigre-doux traditionnel",
@@ -1166,7 +1271,7 @@
                     pt: "Porco agridoce tradicional"
                 },
                 desc: {
-                    fr: "Beignets de porc croustillants enrobés d'une sauce aigre-douce maison à l'ananas frais et poivrons.",
+                    fr: "Beignets de porc croustillants enrobés d'une sauce aigre-douce maison à l'ananas frais et poivrons. Un équilibre parfait entre acidulé et croustillant.",
                     de: "Knuspriges Schweinefleisch in hausgemachter Süss-Sauer-Sauce mit frischer Ananas und Paprika.",
                     it: "Bocconcini di maiale croccanti in salsa agrodolce fatta in casa con ananas fresco e peperoni.",
                     pt: "Pedaços de porco estaladiços envolvidos em molho agridoce caseiro com ananás fresco e pimentos."
@@ -1175,7 +1280,7 @@
 
             // --- SUSHIS & NOUILLES (5) ---
             {
-                id: 9, category: "sushis", price: 24.00, badges: [],
+                id: 9, category: "sushis", price: 24.00, badges: [], allergens: ["poisson", "soja", "gluten"],
                 img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Plateau Sushis & Makis Saumon-Thon (12 pcs)",
@@ -1184,14 +1289,14 @@
                     pt: "Prato Sushi & Maki Salmão-Atum (12 un.)"
                 },
                 desc: {
-                    fr: "Assortiment ultra-frais de nigiris et makis au saumon et thon rouge, wasabi, gingembre et sauce soja.",
+                    fr: "Assortiment ultra-frais de nigiris et makis au saumon et thon rouge, wasabi, gingembre et sauce soja. Fraîcheur iodée et finesse à chaque bouchée.",
                     de: "Frische Auswahl an Nigiris und Makis mit Lachs und Thunfisch, dazu Wasabi und Ingwer.",
                     it: "Assortimento freschissimo di nigiri e maki al salmone e tonno con wasabi, zenzero e soia.",
                     pt: "Seleção ultra-fresca de nigiris e makis de salmão e atum com wasabi, gengibre e soja."
                 }
             },
             {
-                id: 10, category: "sushis", price: 16.50, badges: [],
+                id: 10, category: "sushis", price: 16.50, badges: [], allergens: ["crustaces", "sesame", "soja", "gluten"],
                 img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "California Rolls Avocat-Crevette (8 pcs)",
@@ -1200,14 +1305,14 @@
                     pt: "California Rolls Abacate-Camarão (8 un.)"
                 },
                 desc: {
-                    fr: "Makis inversés roulés dans des graines de sésame toastées, garnis d'avocat fondant et de crevette.",
+                    fr: "Makis inversés roulés dans des graines de sésame toastées, garnis d'avocat fondant et de crevette. Frais, crémeux et légèrement croquant sous la dent.",
                     de: "Inside-Out-Rolls mit geröstetem Sesam, cremiger Avocado und knackigen Garnelen.",
                     it: "Maki inversi con sesamo tostato, avocado cremoso e gambero fresco.",
                     pt: "Makis invertidos com sésamo tostado, abacate cremoso e camarão fresco."
                 }
             },
             {
-                id: 18, category: "sushis", price: 22.00, badges: [],
+                id: 18, category: "sushis", price: 22.00, badges: [], allergens: ["gluten", "oeufs", "soja", "sesame"],
                 img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Ramen Tonkotsu traditionnel",
@@ -1216,14 +1321,14 @@
                     pt: "Ramen Tonkotsu tradicional"
                 },
                 desc: {
-                    fr: "Bouillon riche mijoté longuement, nouilles ramen, porc chashu rôti, œuf mollet mariné et algue nori.",
+                    fr: "Bouillon riche mijoté longuement, nouilles ramen, porc chashu rôti, œuf mollet mariné et algue nori. Un bol généreux et réconfortant, parfait pour les soirées fraîches.",
                     de: "Kräftige Brühe, Ramennudeln, zartes Chashu-Schweinefleisch, mariniertes Ei und Nori-Algen.",
                     it: "Brodo ricco a lunga cottura, noodles ramen, maiale chashu, uovo marinato e alga nori.",
                     pt: "Caldo rico de cozedura lenta, noodles ramen, porco chashu assado, ovo marinado e alga nori."
                 }
             },
             {
-                id: 19, category: "sushis", price: 21.50, badges: [],
+                id: 19, category: "sushis", price: 21.50, badges: [], allergens: ["gluten", "oeufs", "soja"],
                 img: "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Nouilles sautées au bœuf (Chow Mein)",
@@ -1232,14 +1337,14 @@
                     pt: "Massa salteada com vaca (Chow Mein)"
                 },
                 desc: {
-                    fr: "Nouilles aux œufs sautées à feu vif avec fines tranches de bœuf mariné, carottes et chou chinois.",
+                    fr: "Nouilles aux œufs sautées à feu vif avec fines tranches de bœuf mariné, carottes et chou chinois. Savoureux et parfumé, tout en restant léger.",
                     de: "Eiernudeln im Wok gebraten mit mariniertem Rindfleisch, Karotten und Chinakohl.",
                     it: "Noodles all'uovo saltati a fuoco vivo con manzo marinato, carote e cavolo cinese.",
                     pt: "Massa de ovo salteada em lume forte com tiras de vaca marinada, cenoura e couve chinesa."
                 }
             },
             {
-                id: 20, category: "sushis", price: 18.00, badges: [],
+                id: 20, category: "sushis", price: 18.00, badges: [], allergens: ["crustaces", "oeufs", "soja"],
                 img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Riz cantonais spécial du Chef",
@@ -1248,7 +1353,7 @@
                     pt: "Arroz cantonês especial do Chef"
                 },
                 desc: {
-                    fr: "Riz jasmin sauté au wok avec dés de porc laqué, petites crevettes, œuf brouillé, petits pois et ciboulette.",
+                    fr: "Riz jasmin sauté au wok avec dés de porc laqué, petites crevettes, œuf brouillé, petits pois et ciboulette. Généreux et parfumé, un classique incontournable.",
                     de: "Jasminreis gebraten mit gewürfeltem Schweinefleisch, Garnelen, Ei, Erbsen und Schnittlauch.",
                     it: "Riso gelsomino saltato al wok con maiale laccato, gamberetti, uovo, piselli ed erba cipollina.",
                     pt: "Arroz jasmim salteado no wok com porco lacado, camarões, ovo mexido, ervilhas e cebolinho."
@@ -1257,7 +1362,7 @@
 
             // --- SPÉCIALITÉS DU CHEF (4) ---
             {
-                id: 11, category: "specialites", price: 28.00, badges: ["Signature"],
+                id: 11, category: "specialites", price: 28.00, badges: ["Signature"], allergens: ["gluten", "soja", "sesame"],
                 img: "https://images.unsplash.com/photo-1518492104633-130d0cc84637?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Canard laqué façon Pékin",
@@ -1266,14 +1371,14 @@
                     pt: "Pato lacado à Pequim"
                 },
                 desc: {
-                    fr: "Célèbre canard rôti à la peau croustillante et caramélisée, servi avec crêpes fines, concombre et sauce hoisin.",
+                    fr: "Célèbre canard rôti à la peau croustillante et caramélisée, servi avec crêpes fines, concombre et sauce hoisin. Un rituel gourmand, à déguster en toute convivialité.",
                     de: "Knusprig gebratene Ente mit karamellisierter Haut, Pfannkuchen, Gurke und Hoisin-Sauce.",
                     it: "Famosa anatra arrosto dalla pelle croccante con crespelle sottili, cetrioli e salsa hoisin.",
                     pt: "Famoso pato assado de pele estaladiça e caramelizada com panquecas finas, pepino e molho hoisin."
                 }
             },
             {
-                id: 17, category: "specialites", price: 23.50, badges: ["Signature"],
+                id: 17, category: "specialites", price: 23.50, badges: ["Signature"], allergens: ["crustaces", "oeufs", "arachides", "soja", "poisson"],
                 img: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Pad Thaï aux crevettes",
@@ -1282,14 +1387,14 @@
                     pt: "Pad Thai de camarão"
                 },
                 desc: {
-                    fr: "Nouilles de riz sautées au wok avec crevettes, œuf, tofu, pousses de soja, sauce tamarin et cacahuètes.",
+                    fr: "Nouilles de riz sautées au wok avec crevettes, œuf, tofu, pousses de soja, sauce tamarin et cacahuètes. L'authenticité thaïlandaise dans toute sa générosité.",
                     de: "Reisnudeln im Wok mit Garnelen, Ei, Tofu, Sojasprossen, Tamarindensauce und Erdnüssen.",
                     it: "Noodles di riso saltati con gamberi, uovo, tofu, germogli di soia, tamarindo e arachidi.",
                     pt: "Massa de arroz salteada com camarão, ovo, tofu, rebentos de soja, tamarindo e amendoins."
                 }
             },
             {
-                id: 7, category: "specialites", price: 14.50, badges: [],
+                id: 7, category: "specialites", price: 14.50, badges: [], allergens: ["crustaces", "gluten", "soja"],
                 img: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Assortiment Dim Sum vapeur (6 pcs)",
@@ -1298,14 +1403,14 @@
                     pt: "Sortido de Dim Sum a vapor (6 un.)"
                 },
                 desc: {
-                    fr: "Sélection du Chef cuite au panier en bambou : Hakao aux crevettes, Siu Mai au porc et légumes.",
+                    fr: "Sélection du Chef cuite au panier en bambou : Hakao aux crevettes, Siu Mai au porc et légumes. Délicat, vapeur et plein de saveurs à partager.",
                     de: "Chef-Auswahl im Bambuskorb gedämpft: Hakao mit Garnelen, Siu Mai mit Schweinefleisch und Gemüse.",
                     it: "Selezione dello Chef cotta nel cestello di bambù: Hakao ai gamberi, Siu Mai al maiale e verdure.",
                     pt: "Seleção do Chef cozida a vapor em cesto de bambu: Hakao de camarão, Siu Mai de porco e legumes."
                 }
             },
             {
-                id: 8, category: "specialites", price: 15.50, badges: [],
+                id: 8, category: "specialites", price: 15.50, badges: [], allergens: ["gluten", "arachides", "soja"],
                 img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80",
                 name: {
                     fr: "Gua Bao au porc braisé (2 pcs)",
@@ -1314,7 +1419,7 @@
                     pt: "Gua Bao de porco estufado (2 un.)"
                 },
                 desc: {
-                    fr: "Petits pains vapeur moelleux garnis de porc confit fondant, pickles croquants, coriandre et cacahuètes.",
+                    fr: "Petits pains vapeur moelleux garnis de porc confit fondant, pickles croquants, coriandre et cacahuètes. Moelleux et fondant, un classique taïwanais réconfortant.",
                     de: "Fluffige Dampfbrötchen gefüllt mit zartem Schweinefleisch, eingelegtem Gemüse und Koriander.",
                     it: "Morbidi panini al vapore ripieni di maiale fondente, verdure croccanti, coriandolo e arachidi.",
                     pt: "Pãezinhos fofos a vapor recheados com porco desfiado, picles crocantes, coentros e amendoins."
@@ -1403,7 +1508,7 @@
             const cats = ['all', 'entrees', 'plats', 'sushis', 'specialites'];
             container.innerHTML = cats.map(catKey => {
                 const isActive = currentCategory === catKey;
-                const activeClasses = "bg-gradient-to-r from-gold-dark via-gold to-gold-light text-lacquer-deep border-gold shadow-md shadow-gold/20";
+                const activeClasses = "bg-gradient-to-r from-gold-dark via-gold to-gold-light text-lacquer-deep border-gold shadow-md shadow-gold/20 cat-active";
                 const inactiveClasses = "bg-lacquer-card text-ivory-muted border-lacquer-border hover:border-gold/60 hover:text-ivory";
                 return `
                     <button onclick="selectCategory('${catKey}')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-all duration-200 ${isActive ? activeClasses : inactiveClasses}">
@@ -1441,7 +1546,7 @@
                     } else if (badge === "Végétarien") {
                         return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-jade text-ivory border border-gold/40 backdrop-blur-sm">🌱 ${label}</span>`;
                     } else if (badge === "Signature") {
-                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold text-lacquer-deep shadow-sm">★ ${label}</span>`;
+                        return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-gold text-lacquer-deep shadow-sm flex items-center gap-1"><span class="hanko-seal">印</span> ${label}</span>`;
                     }
                     return `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-lacquer-deep/85 text-ivory border border-gold/30 backdrop-blur-sm">${label}</span>`;
                 }).join("");
@@ -1467,9 +1572,14 @@
                             <h3 class="font-serif text-base font-bold text-ivory leading-snug group-hover:text-gold-light transition-colors mb-2">
                                 ${dishName}
                             </h3>
-                            <p class="text-xs text-ivory-muted leading-relaxed mb-4 flex-1">
+                            <p class="text-xs text-ivory-muted leading-relaxed mb-3 flex-1">
                                 ${dishDesc}
                             </p>
+                            ${(dish.allergens && dish.allergens.length) ? `
+                            <p class="text-[10px] text-gold/70 leading-snug mb-3 flex items-start gap-1.5">
+                                <i data-lucide="info" class="w-3 h-3 mt-0.5 shrink-0 text-gold/60"></i>
+                                <span><span class="uppercase tracking-wide font-semibold text-gold/80">${t.allergensLabel}:</span> ${dish.allergens.map(a => t.allergens[a] || a).join(", ")}</span>
+                            </p>` : ""}
 
                             <div class="pt-3 border-t border-gold/20 flex items-center justify-between gap-2">
                                 <span class="text-gold-light font-bold text-base">
