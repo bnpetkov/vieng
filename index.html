@@ -23,16 +23,16 @@
                     },
                     colors: {
                         lacquer: {
-                            deep: '#1A0608',
-                            DEFAULT: '#2A0A0E',
-                            light: '#3B1117',
-                            card: '#24080C',
-                            border: '#5A2128',
+                            deep: '#3A1217',
+                            DEFAULT: '#4C181F',
+                            light: '#602029',
+                            card: '#431720',
+                            border: '#9C5862',
                         },
                         gold: {
-                            DEFAULT: '#D4AF37',
-                            light: '#F3CE68',
-                            dark: '#9E7C1F',
+                            DEFAULT: '#E0B84A',
+                            light: '#F6D988',
+                            dark: '#B38A2C',
                         },
                         vermilion: {
                             DEFAULT: '#C82A2A',
@@ -53,11 +53,13 @@
     </script>
     <style>
         body {
-            background-color: #1A0608;
+            background-color: #3A1217;
             color: #FAF3E0;
-            /* Motif japonais Seigaiha (vagues) subtil en arrière-plan */
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40'/%3E%3Cpath d='M10 40 A30 30 0 0 1 70 40'/%3E%3Cpath d='M20 40 A20 20 0 0 1 60 40'/%3E%3Cpath d='M30 40 A10 10 0 0 1 50 40'/%3E%3Cpath d='M-40 20 A40 40 0 0 1 40 20'/%3E%3Cpath d='M-30 20 A30 30 0 0 1 30 20'/%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20'/%3E%3Cpath d='M-10 20 A10 10 0 0 1 10 20'/%3E%3Cpath d='M40 20 A40 40 0 0 1 120 20'/%3E%3Cpath d='M50 20 A30 30 0 0 1 110 20'/%3E%3Cpath d='M60 20 A20 20 0 0 1 100 20'/%3E%3Cpath d='M70 20 A10 10 0 0 1 90 20'/%3E%3C/g%3E%3C/svg%3E");
-            background-attachment: fixed;
+            /* Motif japonais Seigaiha (vagues) + treillis en losange, plus visibles sur fond plus clair */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23E0B84A' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M0 40 A40 40 0 0 1 80 40'/%3E%3Cpath d='M10 40 A30 30 0 0 1 70 40'/%3E%3Cpath d='M20 40 A20 20 0 0 1 60 40'/%3E%3Cpath d='M30 40 A10 10 0 0 1 50 40'/%3E%3Cpath d='M-40 20 A40 40 0 0 1 40 20'/%3E%3Cpath d='M-30 20 A30 30 0 0 1 30 20'/%3E%3Cpath d='M-20 20 A20 20 0 0 1 20 20'/%3E%3Cpath d='M-10 20 A10 10 0 0 1 10 20'/%3E%3Cpath d='M40 20 A40 40 0 0 1 120 20'/%3E%3Cpath d='M50 20 A30 30 0 0 1 110 20'/%3E%3Cpath d='M60 20 A20 20 0 0 1 100 20'/%3E%3Cpath d='M70 20 A10 10 0 0 1 90 20'/%3E%3C/g%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E0B84A' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed, fixed;
         }
 
         /* Scrollbar impériale */
@@ -65,7 +67,7 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #1A0608;
+            background: #3A1217;
         }
         ::-webkit-scrollbar-thumb {
             background: #5A2128;
@@ -191,6 +193,46 @@
         .cat-active {
             box-shadow: 0 0 0 1px #D4AF37 inset, 0 4px 14px -4px rgba(200, 42, 42, 0.45);
         }
+
+        /* Frise décorative "méandre chinois" (回纹) : liseré ornemental */
+        .key-fret-border {
+            height: 18px;
+            width: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 9 H6 V3 H14 V9 H6 M14 9 H20 V15 H28 V9 H20 M20 9 H32' fill='none' stroke='%23E0B84A' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: center;
+            background-size: 32px 18px;
+            opacity: 0.65;
+        }
+        .key-fret-frame {
+            border-top: 1px solid rgba(224, 184, 74, 0.35);
+            border-bottom: 1px solid rgba(224, 184, 74, 0.35);
+        }
+
+        /* Fleurs de prunier décoratives (ornement asiatique) */
+        .plum-blossom { opacity: 0.5; }
+
+        /* Médaillon circulaire "porte de lune" derrière les titres de section */
+        .moon-gate-glow {
+            background: radial-gradient(circle, rgba(224,184,74,0.16) 0%, rgba(224,184,74,0.05) 45%, transparent 70%);
+        }
+
+        /* Encadrement ornemental plus marqué pour les titres de section */
+        .title-ornate {
+            position: relative;
+        }
+        .title-ornate::before,
+        .title-ornate::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 46px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E0B84A);
+            transform: translateY(-50%);
+        }
+        .title-ornate::before { right: 100%; margin-right: 14px; }
+        .title-ornate::after { left: 100%; margin-left: 14px; background: linear-gradient(270deg, transparent, #E0B84A); }
     </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-gold-light">
@@ -245,6 +287,9 @@
 
     <!-- ==================== SECTION HERO ==================== -->
     <section id="accueil" class="relative min-h-[94vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Frise ornementale "méandre chinois" sous le header -->
+        <div class="key-fret-border absolute top-20 inset-x-0 z-20"></div>
+
         <!-- Image de fond avec voile bordeaux laqué -->
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1920&q=85" 
@@ -296,6 +341,26 @@
                 </defs>
             </svg>
         </div>
+
+        <!-- Fleurs de prunier décoratives (ornement asiatique) -->
+        <svg class="plum-blossom hidden sm:block absolute top-28 left-[12%] z-10 pointer-events-none" width="30" height="30" viewBox="0 0 30 30" fill="none">
+            <g fill="#C82A2A" stroke="#E0B84A" stroke-width="0.8">
+                <circle cx="15" cy="7" r="5"/><circle cx="22.5" cy="12" r="5"/><circle cx="19.5" cy="20.5" r="5"/><circle cx="10.5" cy="20.5" r="5"/><circle cx="7.5" cy="12" r="5"/>
+            </g>
+            <circle cx="15" cy="14" r="2.5" fill="#F6D988"/>
+        </svg>
+        <svg class="plum-blossom hidden sm:block absolute bottom-24 right-[14%] z-10 pointer-events-none" width="22" height="22" viewBox="0 0 30 30" fill="none">
+            <g fill="#C82A2A" stroke="#E0B84A" stroke-width="0.8">
+                <circle cx="15" cy="7" r="5"/><circle cx="22.5" cy="12" r="5"/><circle cx="19.5" cy="20.5" r="5"/><circle cx="10.5" cy="20.5" r="5"/><circle cx="7.5" cy="12" r="5"/>
+            </g>
+            <circle cx="15" cy="14" r="2.5" fill="#F6D988"/>
+        </svg>
+        <svg class="plum-blossom hidden md:block absolute top-1/2 left-[6%] z-10 pointer-events-none" width="16" height="16" viewBox="0 0 30 30" fill="none">
+            <g fill="#C82A2A" stroke="#E0B84A" stroke-width="0.8">
+                <circle cx="15" cy="7" r="5"/><circle cx="22.5" cy="12" r="5"/><circle cx="19.5" cy="20.5" r="5"/><circle cx="10.5" cy="20.5" r="5"/><circle cx="7.5" cy="12" r="5"/>
+            </g>
+            <circle cx="15" cy="14" r="2.5" fill="#F6D988"/>
+        </svg>
 
         <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-12">
             <!-- Badge Localisation -->
@@ -383,9 +448,10 @@
     <!-- ==================== SECTION MENU INTERACTIF ==================== -->
     <section id="menu" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <!-- En-tête de section -->
-        <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="relative text-center max-w-2xl mx-auto mb-10">
+            <div class="moon-gate-glow absolute -inset-x-10 -inset-y-6 -z-10 rounded-full"></div>
             <span data-i18n="menuEyebrow" class="text-gold text-xs uppercase tracking-[0.28em] font-semibold">Savoir-Faire & Saveurs</span>
-            <h2 data-i18n="menuTitle" class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-3 mb-4">La Carte du Chef</h2>
+            <h2 data-i18n="menuTitle" class="title-ornate inline-block font-display text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mt-3 mb-4">La Carte du Chef</h2>
             <!-- Ornement doré -->
             <div class="flex items-center justify-center gap-3 max-w-[200px] mx-auto mb-5">
                 <div class="flex-1 gold-divider-line"></div>
@@ -490,6 +556,8 @@
     </section>
 
     <!-- ==================== FOOTER / CONTACT ==================== -->
+    <div class="key-fret-border key-fret-frame"></div>
+
     <footer id="contact" class="bg-lacquer-deep pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-gold/25">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-gold/20">
